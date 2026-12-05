@@ -1070,7 +1070,7 @@ box(6.98,1.63,7.60,2.04,0,H,M.wall,{solid:true,label:'Gaine technique (plan de l
 // tableau électrique « ETEL » du plan, près de la porte d'entrée
 box(3.17,.28,3.37,.60,0,H,M.white,{solid:true,label:'Gaine technique / tableau électrique « ETEL » (plan) — à mesurer'});
 // habillage terracotta du vestibule
-box(3.17,0,3.55,.01,0,H,M.terracotta,{cast:false});box(4.45,0,4.83,.01,0,H,M.terracotta,{cast:false});box(3.55,0,4.45,.01,2.1,H,M.terracotta,{cast:false});box(3.37,0,3.38,1.8,0,H,M.terracotta,{cast:false});box(4.82,0,4.83,1.8,0,H,M.terracotta,{cast:false});
+box(3.17,0,3.55,.01,0,H,M.terracotta,{cast:false});box(4.45,0,4.83,.01,0,H,M.terracotta,{cast:false});box(3.55,0,4.45,.01,2.1,H,M.terracotta,{cast:false});box(3.17,0,3.18,1.8,0,H,M.terracotta,{cast:false});box(4.82,0,4.83,1.8,0,H,M.terracotta,{cast:false});
 // portes
 // H11 : portes battantes animées — viser + F. Pivot = charnière ; feuille modélisée le long d'un axe local.
 const hinged=[];
@@ -1163,7 +1163,7 @@ function block(g,x,y,z){
  for(const zz of [-.085,.085])mesh(.5,.196,.03,x,y+.098,z+zz);
  for(const xx of [-.235,-.078,.078,.235])mesh(.03,.196,.14,x+xx,y+.098,z);
 }
-for(const [cx,ang] of [[4.05,-.25],[6.75,.25]]){
+for(const [cx,ang] of [[4.05,.85],[6.75,-.85]]){
  const st=new THREE.Group();st.position.set(cx,0,-7.86);scene.add(st);standGroups.push(st);
  colliders.push([cx-.27,7.68,cx+.27,8.04]);
  const g=new THREE.Group();g.position.set(cx,0,-7.86);g.rotation.y=ang;scene.add(g);speakerGroups.push(g);
@@ -1299,8 +1299,8 @@ box(1.62,3.52,1.86,3.74,.85,.86,M.carmine);{const LT='TV de la chambre (déjà p
  const g=new THREE.Group();g.position.set(2.975,0,-1.2);g.rotation.z=-.07;scene.add(g);
  const fr=new THREE.Mesh(new THREE.BoxGeometry(.025,1.72,.64),M.black);fr.position.set(.016,.86,0);g.add(fr);fr.userData.label=LP;labelled.push(fr);
  const mi=makeMirror(.6,1.68,{label:LP});mi.rotation.y=-Math.PI/2;mi.position.set(.002,.86,0);g.add(mi);colliders.push([2.9,.85,3.1,1.55]);}cyl(2.12,3.63,.07,.85,1.1,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});
-box(.01,2.6,.04,3.2,1.6,1.65,M.frame,{label:'Patère bois (existante)'});
-box(3.07,1.93,3.1,2.38,1.3,1.85,M.black,{label:'Cadre (existant) décentré pour laisser la place au grand miroir posé'});plane(.4,.5,M.art2,[3.065,1.57,2.155],-Math.PI/2);
+FIX0();box(.01,4.15,.04,4.75,1.6,1.65,M.frame,{label:'Patère bois (existante)'});FIX1();
+FIX0();box(3.10,1.85,3.13,2.30,1.3,1.85,M.black,{label:'Cadre (existant) entre l’angle et le grand miroir posé'});plane(.4,.5,M.art2,[3.095,1.57,2.075],-Math.PI/2);FIX1();
 
 // ================= ENTRÉE =================
 // H10 : meuble à chaussures — parpaings debout + 2 tablettes chêne (même bois que le bureau)
@@ -1461,9 +1461,14 @@ strip(4.48,7.79,6.32,7.815,.68,'LED indirecte derrière le bureau — kit couleu
 strip(8.1,8.18,10.05,8.205,.35,'Terrasse : éclairage extérieur en option, matériel étanche et alimentation adaptée');
 // Goulottes discrètes le long des meubles, alimentations accessibles et ventilées.
 box(6.30,7.79,6.33,7.82,.06,.69,M.black,{label:'Câble basse tension en goulotte noire derrière le pied du bureau'});
-box(5.23,4.01,5.25,4.04,.96,1.45,M.white,{label:'Goulotte cuisine — alimentation accessible au-dessus du meuble, pas près de l’évier'});
-box(3.082,2.70,3.10,2.77,1.10,1.18,M.white,{label:'IKEA BILRESA (chambre) — à côté de la porte, côté chambre : Nuit / Tout éteint'});
-box(2.802,7.15,2.82,7.22,1.10,1.18,M.white,{label:'IKEA BILRESA (salon) — sur le montant à côté du galandage : Soirée / Cinéma'});
+FIX0();box(5.43,3.84,5.45,3.87,.96,1.45,M.white,{label:'Goulotte cuisine — alimentation accessible au-dessus du meuble, pas près de l’évier'});
+box(3.112,3.44,3.13,3.51,1.10,1.18,M.white,{label:'IKEA BILRESA (chambre) — sur le mur, à côté de la porte côté poignée : Nuit / Tout éteint'});
+box(3.162,7.80,3.18,7.87,1.10,1.18,M.white,{label:'IKEA BILRESA (salon) — sur le montant à côté du passage, côté salon : Soirée / Cinéma'});
+{const LC='Couloir : console étroite 90 × 25 cm (même noyer que le bureau) + 3 cadres — clés, courrier, disques ; il reste 1,04 m de passage';
+ box(3.56,5.32,3.82,6.22,.78,.81,M.oak,{solid:true,label:LC});for(const z of [5.36,6.18])box(3.58,z-.015,3.61,z+.015,0,.78,M.black);for(const z of [5.36,6.18])box(3.77,z-.015,3.80,z+.015,0,.78,M.black);
+ cyl(3.69,6.05,.06,.81,.84,M.black);cyl(3.69,6.05,.008,.84,1.12,M.black);cyl(3.69,6.05,.09,1.12,1.24,M.ecru,{r2:.06,label:'Petite lampe (ampoule connectée)'});box(3.62,5.45,3.78,5.65,.81,.83,M.inox,{label:'Vide-poche inox'});
+ for(const [z,w,h,a] of [[5.5,.4,.5,M.art2],[5.95,.3,.4,M.art2],[5.72,.5,.3,M.art2]]){const y=a===M.art2&&h===.3?1.95:1.45;box(3.56,z-w/2-.02,3.575,z+w/2+.02,y-h/2-.02,y+h/2+.02,M.black,{cast:false,label:LC});plane(w,h,a,[3.577,y,z],Math.PI/2);}}
+FIX1();
 
 // H9 : rideaux velours carmin, plis réguliers, rails plafond fins, rangés hors des ouvertures.
 const curtains=[];let curtainsClosed=false;
@@ -1472,7 +1477,7 @@ function curtain(axis,a,b,c,stack,label){const g=new THREE.Group();scene.add(g);
  if(axis==='z')box(c-.015,a-.02,c+.015,b+.02,2.465,2.5,M.white,{label:'Rail plafond fin, couleur plafond'});else box(a-.02,c-.015,b+.02,c+.015,2.465,2.5,M.white,{label:'Rail plafond fin, couleur plafond'});}
 FIX0();
 curtain('z',6.55,8.05,7.45,'both','Rideau acoustique velours carmin (baie terrasse) — 2 pans, rangés de part et d’autre');
-curtain('x',3.19,4.81,3.68,'start','Rideau acoustique velours carmin (séparation entrée) — 1 pan, rangé contre le mur');
+curtain('x',3.19,4.79,4.56,'start','Rideau acoustique velours carmin (séparation entrée) — 1 pan, rangé contre le mur');
 curtain('z',6.2,7.75,.15,'both','Rideau acoustique velours carmin (fenêtre salon) — même tissu que le studio');
 curtain('z',2.6,4.2,.15,'both','Rideau acoustique velours carmin (fenêtre chambre) — même tissu, occultant');
 curtain('z',6.15,7.92,3.67,'both','Rideau acoustique velours carmin (passage du salon, côté studio) — par-dessus la porte coulissante fermée : isole le studio du salon');
@@ -1529,14 +1534,15 @@ function nextScene(){const i=CYCLE.indexOf(currentScene);const n=CYCLE[(i+1)%CYC
 // Chaque objet garde sa taille ; il suit le mur auquel il est adossé dans sa pièce (anciennes cotes → cotes du plan).
 const RZ=(x,z)=>{
  if(x>7.72){let dx=x>9.6?-.26:.11,dz;
-  if(x<8.35&&z>6.9&&z<8.3)dz=-1.58;else if(x<8.35&&z>5.0&&z<5.7)dz=-.95;else if(x>9.6)dz=z<7.2?.9:.4;else dz=z<4.5?-.05:.40;return [dx,dz];}
- if(x<3.1&&z>=3.92)return [x>2.65?.36:(x<.45?0:.18), z<5.0?1.17:.42];
- if(x<3.1)return [x>2.7?.03:0, z<2.5?1.57:1.28];
+  if(x<8.35&&z>6.9&&z<8.3)dz=-1.58;else if(x<8.35&&z>5.0&&z<5.7){return [.13,3.0];}else if(x>9.6)dz=z<7.2?.9:.4;else dz=z<4.5?-.05:.40;return [dx,dz];}
+ if(x<3.1&&z>=3.92)return [x>2.65?.36:(x<.25?0:.18), z<5.0?1.17:.42];
+ if(x<3.1)return [x>2.7?.03:((x>1.4&&x<2.45&&z>3.38&&z<3.88)?.22:0), z<2.5?1.57:1.28];
  if(x<4.42&&z<3.92){const nx=3.17+(x-3.25)*1.4435;return [nx-x,(x<3.72&&z>.3&&z<1.7)?.25:-.15];}
- if(z<3.92){if(x<5.25&&z<2.65)return [.30,.45];
+ if(z<3.92){if(x<4.62&&z>1.9&&z<2.1)return [.35,.40];if(x<5.25&&z<2.65)return [.30,.45];
   const dx=x>6.5?-.05:(x<5.5?.35:(4.9+(x-4.55)*.871)-x);const dz=x>6.9?.06:(z<2.6?-.22:(z>3.1?-.09:-.15));return [dx,dz];}
  if(x<4.5&&z<5.6)return [.36,-.17];
  if(z<5.5)return [-.05,-.17];
+ if(x>5.3&&x<6.2&&z>5.5&&z<6.05)return [.25,0];
  if(z<6.05)return [0,.35];
  return [x<3.6?.25:(x>7.2?-.05:0),.42];
 };
@@ -1818,7 +1824,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H31',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H32',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
