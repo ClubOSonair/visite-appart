@@ -1319,7 +1319,13 @@ box(x0,z0,x1,z0+.02,.82,.86,M2);box(x0,z0,x1,z0+.02,.14,.18,M2);
 const cl=[M.carmine,M.ecru,M.linen,M.black];let k=0;for(const y of [.16,.495])for(let x=x0+.06;x<x1-.3;x+=.34){box(x,z0+.12,x+.28,z1-.08,y,y+.16+((k%2)*.05),cl[k%4],{label:'Vêtements pliés'});k++;}
 const LT='TV de la chambre (déjà possédée) sur pied autoportant : la base plate glisse sous le meuble inox (15 cm sous le meuble), écran au-dessus du plateau, face au lit';
 box(.84,5.04,1.80,5.075,1.07,1.63,M.tv,{label:LT});box(.85,5.039,1.79,5.04,1.08,1.62,M.screen,{label:LT});box(1.30,5.075,1.34,5.10,.02,1.5,M.black,{label:LT});
-box(1.12,4.62,1.50,4.84,.86,.87,M.carmine);cyl(1.85,4.75,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();
+box(1.12,4.62,1.50,4.84,.86,.87,M.carmine);cyl(1.85,4.75,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LP='Penderie maison sans perçage : 2 barres télescopiques sol-plafond (2 à 3 m, Castorama) + tringle Ø 20 mm à 1,70 m — 90 cm de barre ≈ 20 cintres fins';
+for(const z of [5.07,4.17]){cyl(.30,z,.016,0,2.48,M.chrome,{label:LP});cyl(.30,z,.045,0,.02,M.black,{label:LP});cyl(.30,z,.045,2.46,2.48,M.black,{label:LP});}
+box(.29,4.17,.31,5.07,1.69,1.71,M.chrome,{label:LP});
+const cols=[0x1c1c1e,0x8a6b4a,0x7a0019,0xe9e5dc,0x2b3a55,0x111111,0xd8d2c4,0x5a5a5a];
+for(let i=0;i<19;i++){const z=5.02-i*.045,L=.62+((i*37)%5)*.11,w=.19+((i*13)%3)*.02,c=std({color:cols[i%8],roughness:.9});
+ box(.30-w,z-.012,.30+w,z+.012,1.69-L,1.65,c,{label:'Vêtements sur cintres — penderie maison'});box(.30-.2,z-.003,.30+.2,z+.003,1.645,1.66,M.black);}
+colliders.push([.05,4.13,.57,5.10]);}FIX1();
 FIX0();box(.01,4.40,.04,5.00,1.6,1.65,M.frame,{label:'Patère bois (existante) — à côté de la fenêtre, au-dessus du radiateur'});FIX1();
 FIX0();box(3.07,1.85,3.10,2.30,1.3,1.85,M.black,{label:'Cadre (existant) entre l’angle et le grand miroir posé'});plane(.4,.5,M.art2,[3.065,1.57,2.075],-Math.PI/2);FIX1();
 
