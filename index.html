@@ -1276,7 +1276,7 @@ box(.64,4.0,2.46,4.012,1.58,2.31,M.black,{label:'Miroir paysage 180 × 70 centr�
 cyl(1.05,5.55,.25,0,.3,M.carmine,{solid:true,label:'Pouf velours carmin — face au canapé, symétrique du pouf cuir'});cyl(2.05,5.55,.25,0,.3,M.leather,{solid:true,label:'Pouf cuir noir — face au canapé, symétrique du pouf carmin'});
 // art posé bas, lampadaire, rideaux, plante
 box(.9,8.25,2.2,8.28,.8,1.7,M.black);plane(1.26,.86,M.art,[1.55,1.25,8.245],0,{label:'Grand visuel abstrait carmin, accroché bas'});
-cyl(.24,7.12,.12,0,.02,M.chrome);cyl(.24,7.12,.012,.02,1.45,M.chrome,{label:'Lampadaire chromé (ampoule connectée)'});cyl(.24,7.12,.16,1.4,1.6,M.chrome,{r2:.08});
+
 cyl(.2,4.2,.12,0,.32,M.steel,{solid:true,label:'Petite plante (ficus / pilea) en pot acier galvanisé — coin de la TV, hors passage'});cyl(.2,4.2,.012,.32,.5,M.frame);sphere(.2,.68,4.2,.2,M.plant,{sy:1.15});sphere(.12,.58,4.26,.12,M.olive);
 
 // ================= CHAMBRE =================
@@ -1307,15 +1307,23 @@ box(x0,z0,x1,z0+.02,.82,.86,M2);box(x0,z0,x1,z0+.02,.14,.18,M2);
 const cl=[M.carmine,M.ecru,M.linen,M.black];let k=0;for(const y of [.16,.495])for(let x=x0+.06;x<x1-.3;x+=.34){box(x,z0+.12,x+.28,z1-.08,y,y+.16+((k%2)*.05),cl[k%4],{label:'Vêtements pliés'});k++;}
 const LT='TV de la chambre (déjà possédée) sur pied autoportant : la base plate glisse sous le meuble inox (15 cm sous le meuble), écran au-dessus du plateau, face au lit';
 box(.84,5.01,1.80,5.045,1.07,1.63,M.tv,{label:LT});box(.85,5.009,1.79,5.01,1.08,1.62,M.screen,{label:LT});box(1.30,5.045,1.34,5.07,.02,1.5,M.black,{label:LT});
-box(1.12,4.59,1.50,4.81,.86,.87,M.carmine);cyl(1.85,4.72,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LT='TV Philips Ambilight 75" (75PUS8500, ≈ 168 × 97 cm) sur pied au sol VESA — centrée sur le bloc de prises (160 cm du mur de la fenêtre), bas de l’écran à 55 cm';
-const LP='Pied TV au sol VESA 600 × 400 (32–75", 50 kg) — base 80 × 44, câbles dans la colonne, sans perçage';
-box(1.20,5.18,2.00,5.62,0,.03,M.black,{label:LP});box(1.57,5.20,1.63,5.26,.03,1.30,M.black,{label:LP});box(1.30,5.20,1.90,5.24,1.00,1.12,M.black,{label:LP});
-box(.762,5.27,2.438,5.33,.55,1.514,M.tv,{label:LT});box(.772,5.33,2.428,5.331,.56,1.504,M.screen,{label:LT});
-box(1.22,5.27,1.98,5.60,.25,.262,M.glassTable,{label:'Tablette du pied : Apple TV + HomePod + PS5'});
-box(1.25,5.32,1.64,5.58,.262,.356,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 posée à plat'});
-cyl(1.80,5.44,.071,.262,.43,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) — son de la TV via Apple TV + musique AirPlay'});
-box(1.68,5.30,1.78,5.40,.262,.293,M.black,{label:'Apple TV 4K 128 Go — concentrateur Maison (Thread / Matter) : indispensable pour les ampoules KAJPLATS'});
-colliders.push([1.20,5.16,2.00,5.62]);}FIX1();
+box(1.12,4.59,1.50,4.81,.86,.87,M.carmine);cyl(1.85,4.72,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LT='TV Philips Ambilight 65" 65PUS8001 (144,6 × 83,8 cm) sur pied au sol VESA — centrée sur le bloc de prises (160 cm du mur de la fenêtre), bas de l’écran à 55 cm';
+const LP='Pied TV bois ADEQWAT Pablo 40–65", 30 kg, cache-câble intégré (Boulanger) — sans tablette, câbles dans la colonne, sans perçage';
+for(let k=0;k<24;k++){const t=k/23;for(const [xa,za,xb,zb] of [[1.15,5.60,1.48,5.25],[2.05,5.60,1.72,5.25],[1.60,5.20,1.60,5.22]]){const x=xa+(xb-xa)*t,z=za+(zb-za)*t,y=t*1.45;cyl(x,z,.018,y,y+.07,M.wood,{label:LP});}}
+box(1.30,5.22,1.90,5.26,.95,1.10,M.black,{label:LP});
+box(.877,5.27,2.323,5.33,.55,1.388,M.tv,{label:LT});box(.887,5.33,2.313,5.331,.56,1.378,M.screen,{label:LT});
+colliders.push([1.15,5.16,2.05,5.62]);
+// appareils sur l'étagère basse de l'alcôve côté télé (prise double à 95 cm juste à côté) — HDMI 3 m sous goulotte
+box(3.05,5.20,3.40,5.46,.93,1.024,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 à plat sur l’étagère de l’alcôve (prise double à 95 cm à côté)'});
+box(3.12,5.52,3.22,5.62,.93,.961,M.black,{label:'Apple TV 4K 128 Go — concentrateur Maison (Thread / Matter) : indispensable pour les ampoules KAJPLATS'});
+cyl(3.22,5.78,.071,.93,1.10,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) — son de la TV + musique AirPlay'});
+box(1.60,5.16,3.03,5.172,.05,.08,M.white,{label:'Goulotte adhésive peinte : câble HDMI 3 m alcôve → TV, invisible'});}FIX1();
+FIX0();{const LA='Lampadaire arc IKEA SKAFTET (arceau noir, portée 143 cm, H max 214) + saladier BLANDA BLANK Ø 28 + KAJPLATS E27 — pied Ø 48 entre la plante et le canapé, lumière au-dessus du canapé';
+cyl(.70,8.30,.24,0,.035,M.black,{label:LA});
+const P=[[.70,.035,8.30],[.70,2.55,8.30],[1.95,2.55,8.15],[1.95,1.98,8.15]];
+for(let k=0;k<=60;k++){const t=k/60,u=1-t;const b=(i)=>u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i];sphere(b(0),b(1),b(2),.011,M.black,{label:LA});}
+shade:{cyl(1.95,8.15,.14,1.85,1.98,M.chrome,{r2:.115,seg:40,label:LA});sphere(1.95,1.89,8.15,.045,M.light,{cast:false});}
+colliders.push([.46,8.06,.94,8.54]);}FIX1();
 FIX0();{const pr=(x0,x1,z,y,face,L)=>{for(let x=x0;x<x1-.01;x+=.08){box(x+.004,face>0?z:z-.012,x+.076,face>0?z+.012:z,y,y+.076,M.white,{label:L});box(x+.03,face>0?z-.001:z-.013,x+.046,face>0?z:z-.012,y+.03,y+.046,M.black);}};
 pr(1.36,1.84,5.16,.24,1,'Bloc de prises TV 48 cm (mesuré) — milieu à 160 cm du mur de la fenêtre, à 24 cm du sol');
 pr(3.19,3.35,5.16,.95,1,'Prise double 16 cm (mesurée) — dans l’alcôve côté télé, à 7 cm du fond, à 95 cm du sol');
@@ -1782,7 +1790,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
  soft(x0+.02,z0+.02,x1-.02,z1-.02,.06,.38,M.leather,.02,0,{tile:.45,label:LB});
  for(const [a,b] of [[x0+.02,x0+.21],[x1-.21,x1-.02]])soft(a,z0+.02,b,z1-.02,.24,.70,M.leather,.03,.01,{tile:.45,label:LB});
  const w=(x1-x0-.42)/3;for(let k=0;k<3;k++){const a=x0+.21+k*w,b=a+w;soft(a+.005,z0+.03,b-.005,z1-.19,.38,.46,M.leather,.03,.01,{tile:.45,label:LB,belly:.03});soft(a+.005,z1-.19,b-.005,z1-.02,.38,.70,M.leather,.03,.01,{tile:.45,label:LB,belly:.04});}}
- sphere(.30,.75,7.98,.24,M.plant,{sy:1.25});cyl(.30,7.98,.15,0,.40,M.steel,{solid:true,label:'Plante haute en pot acier — à gauche du canapé, côté fenêtre'});sphere(.24,1.05,7.94,.16,M.plant);
+ sphere(.05,.75,7.98,.20,M.plant,{sy:1.3});cyl(.03,7.98,.15,0,.40,M.steel,{solid:true,label:'Plante haute en pot acier — à gauche du canapé, côté fenêtre'});sphere(.0,1.05,7.94,.14,M.plant);
  soft(1.12,7.86,1.50,7.98,.46,.80,M.carmine,.07,.0,{tile:.5,rx:-.3,ry:.25,belly:.35,label:'Coussin velours carmin'});
  soft(1.98,7.86,2.36,7.98,.46,.80,M.ecru,.07,.0,{tile:.5,rx:-.3,ry:-.2,belly:.35});
  soft(1.10,7.52,1.70,7.86,.46,.48,M.linen,.012,.004,{tile:.5,label:'Plaid lin'});
@@ -1892,7 +1900,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H39',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H40',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
