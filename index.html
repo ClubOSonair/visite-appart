@@ -1303,23 +1303,23 @@ for(const x of [.55,2.55]){cyl(x,.3,.06,.72,.74,M.chrome);cyl(x,.3,.008,.74,.98,
 box(2.42,.2,2.68,.42,.72,.732,M.inox,{label:'Plateau inox sur le chevet'});
 floor(2.3,.6,3.05,2.0,M.carmine,.006);
 // H10 : portant en parpaings debout (3 par colonne, collés) + tringle inox passée dans l'alvéole du bloc du haut
-for(const x0 of [.10,1.28]){for(let r=0;r<3;r++){box(x0,3.45,x0+.20,3.65,r*.5+.002,r*.5+.498,M.concrete,{label:'Portant : 3 parpaings debout collés par colonne, bloc du haut tenu au mur par une équerre discrète'});for(const y of [.14,.36])box(x0-.001,3.48,x0+.201,3.62,r*.5+y-.07,r*.5+y+.07,M.black,{cast:false});}}
-{const t=new THREE.Mesh(new THREE.CylinderGeometry(.0125,.0125,1.38,16),M.inox);t.rotation.z=Math.PI/2;t.position.set(.79,1.36,-3.55);place(t,{label:'Tringle inox Ø 25 mm passée dans les alvéoles des deux blocs du haut'});}
-for(const z of [3.5,3.6]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.0125,.0125,1.38,16),M.inox);t.rotation.z=Math.PI/2;t.position.set(.79,.1,-z);place(t,{label:'Range-chaussures : 2 barres inox Ø 25 mm passées côte à côte dans l’alvéole basse des deux blocs du bas — chaussures alignées sous les vêtements (les tiennes ou celles des invités)'});}
-colliders.push([.08,3.3,1.5,3.85]);
 // commode : meuble bas inox de cuisine pro, portes coulissantes (vêtements cachés)
-box(1.52,3.43,2.28,3.83,.02,.85,M.inox,{solid:true,label:'Commode : meuble bas inox de cuisine pro à portes coulissantes, 80 × 40 × 85, occasion — vêtements cachés'});
-box(1.53,3.42,1.92,3.43,.06,.80,M.steel);box(1.88,3.415,2.27,3.425,.06,.80,M.steel);for(const x of [1.62,2.18])box(x,3.40,x+.03,3.415,.38,.48,M.black);
-for(const [x,z] of [[1.56,3.47],[2.24,3.47],[1.56,3.79],[2.24,3.79]])cyl(x,z,.015,0,.02,M.black);
-box(1.62,3.52,1.86,3.74,.85,.86,M.carmine);{const LT='TV de la chambre (déjà possédée) sur pied autoportant à base plate glissée sous la commode inox — face au lit, aucun perçage';
- box(1.42,3.775,2.38,3.81,1.07,1.63,M.tv,{label:LT});box(1.43,3.774,2.37,3.775,1.08,1.62,M.screen,{label:LT});
- box(1.88,3.81,1.92,3.84,.02,1.5,M.black,{label:LT});box(1.6,3.81,2.2,3.845,.0,.012,M.black);}
+
 {const LC='Miroir au plafond au-dessus du lit : miroir ACRYLIQUE incassable 120 × 130 (léger, jamais de verre au-dessus d’un lit), cadre noir fin — à côté de la suspension';
  box(.94,.34,2.16,1.66,2.468,2.48,M.black,{cast:false});const mi=makeMirror(1.2,1.3,{label:LC});mi.rotation.x=Math.PI/2;mi.position.set(1.55,2.466,-1.0);scene.add(mi);}
 {const LP='Grand miroir 60 × 170 posé au sol et appuyé contre le mur (cadre noir, patins antidérapants) — pas de fixation';
  const g=new THREE.Group();g.position.set(2.975,0,-1.2);g.rotation.z=-.07;scene.add(g);
  const fr=new THREE.Mesh(new THREE.BoxGeometry(.025,1.72,.64),M.black);fr.position.set(.016,.86,0);g.add(fr);fr.userData.label=LP;labelled.push(fr);
- const mi=makeMirror(.6,1.68,{label:LP});mi.rotation.y=-Math.PI/2;mi.position.set(.002,.86,0);g.add(mi);colliders.push([2.9,.85,3.1,1.55]);}cyl(2.12,3.63,.07,.85,1.1,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});
+ const mi=makeMirror(.6,1.68,{label:LP});mi.rotation.y=-Math.PI/2;mi.position.set(.002,.86,0);g.add(mi);colliders.push([2.9,.85,3.1,1.55]);}
+FIX0();{const L='Meuble inox pro ouvert 150 × 63 × 86 (annonce Leboncoin 90 €) — 2 niveaux réglables · à 3 cm du radiateur · 64 cm de passage au pied du lit · prise près de la fenêtre laissée libre';const x0=.57,x1=2.07,z0=4.47,z1=5.10,M2=M.inox;
+for(const x of [x0+.04,(x0+x1)/2,x1-.04])for(const z of [z0+.05,z1-.05])cyl(x,z,.022,0,.15,M2,{label:L});
+box(x0,z0,x1,z1,.84,.86,M2,{solid:true,label:L});box(x0,z0,x0+.012,z1,.14,.86,M2,{label:L});box(x1-.012,z0,x1,z1,.14,.86,M2,{label:L});
+box(x0,z1-.012,x1,z1,.14,.86,M2,{label:L});box(x0,z0,x1,z1,.14,.16,M2,{label:L});box(x0+.012,z0+.02,x1-.012,z1-.012,.48,.495,M2,{label:L});
+box(x0,z0,x1,z0+.02,.82,.86,M2);box(x0,z0,x1,z0+.02,.14,.18,M2);
+const cl=[M.carmine,M.ecru,M.linen,M.black];let k=0;for(const y of [.16,.495])for(let x=x0+.06;x<x1-.3;x+=.34){box(x,z0+.12,x+.28,z1-.08,y,y+.16+((k%2)*.05),cl[k%4],{label:'Vêtements pliés'});k++;}
+const LT='TV de la chambre (déjà possédée) sur pied autoportant : la base plate glisse sous le meuble inox (15 cm sous le meuble), écran au-dessus du plateau, face au lit';
+box(.84,5.04,1.80,5.075,1.07,1.63,M.tv,{label:LT});box(.85,5.039,1.79,5.04,1.08,1.62,M.screen,{label:LT});box(1.30,5.075,1.34,5.10,.02,1.5,M.black,{label:LT});
+box(1.12,4.62,1.50,4.84,.86,.87,M.carmine);cyl(1.85,4.75,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();
 FIX0();box(.01,4.40,.04,5.00,1.6,1.65,M.frame,{label:'Patère bois (existante) — à côté de la fenêtre, au-dessus du radiateur'});FIX1();
 FIX0();box(3.07,1.85,3.10,2.30,1.3,1.85,M.black,{label:'Cadre (existant) entre l’angle et le grand miroir posé'});plane(.4,.5,M.art2,[3.065,1.57,2.075],-Math.PI/2);FIX1();
 
@@ -1810,7 +1810,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
    for(const sx of [-1,1]){const a=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,W*.48,6),wire);a.rotation.z=sx*1.33;a.position.set(sx*W*.23,-.015,0);g.add(a);}
    g.position.set(xc,yRod-.02,-zc);g.rotation.y=Math.PI/2+rnd(-.08,.08);scene.add(g);g.children[0].userData.label='Vêtements sur cintres — portant en parpaings';labelled.push(g.children[0]);return g;}
   const rows=[[.40,.96,.46,fab(0x1c1c1e),'coat'],[.53,.92,.46,fab(0x8a6b4a),'coat'],[.65,.66,.42,M.carmine,'blazer'],[.77,.62,.40,fab(0xe9e5dc,.85),'shirt'],[.88,.62,.40,fab(0x3b4f66,.85),'shirt'],[.99,.68,.44,fab(0x55565a),'blazer'],[1.11,.6,.40,fab(0x141414,.85),'shirt'],[1.21,.6,.40,fab(0xf2f0ea,.85),'shirt']];
-  for(const [x,L,W,mat,k] of rows)garment(x,1.36,3.55,L,W,mat,k);}
+  /* H37 : portant parpaings retiré (meuble inox 150 cm à la place) */}
  // ---- H15 : vraies chaussures (meuble à chaussures de l'entrée)
  {const sole=(hex)=>std({color:hex,roughness:.6});
   function shoe(x,z,y,kind,upperMat,soleHex){const g=new THREE.Group();const Lg=.28,Wd=.095;const hh=kind==='boot'?.17:kind==='derby'?.085:.095;
@@ -1829,7 +1829,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   pair(.74,.54,'sneaker',carm,0xf2f2ee);pair(.96,.54,'boot',blackLeather,0x111111);pair(1.18,.54,'sneaker',suede,0xe0dcd2);
   // chambre : sous la penderie, posées sur les 2 barres basses
   const cp=[['derby',brown,0x2a1a10],['sneaker',white,0xe8e8e4],['boot',blackLeather,0x111111],['sneaker',suede,0xe0dcd2]];
-  cp.forEach(([k,mt,so],i)=>{const x0=.42+i*.24;for(const dx of [-.055,.055]){const g=shoe(x0+dx,3.47,.1125,k,mt,so);g.rotation.y=-Math.PI/2+rnd(-.04,.04);g.children[0].userData.label='Chaussures sous la penderie — posées sur les 2 barres inox';}});}
+  /* H37 : chaussures du portant retirées */}
  // ---- ombres de contact sous les meubles (ancrage au sol)
  const blobTex=(()=>{const c=cv(128,128),g=c.getContext('2d');const gr=g.createRadialGradient(64,64,10,64,64,64);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.6,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
  const blobMat=new THREE.MeshBasicMaterial({map:blobTex,color:0x000000,transparent:true,opacity:.32,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
@@ -1886,7 +1886,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H36',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H37',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
