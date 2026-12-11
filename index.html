@@ -1129,13 +1129,10 @@ const LB1='Meuble haut blanc 3 portes (existant) côté évier — 140 cm, h 40 
 const LB2='Meuble haut blanc 2 portes + hotte Whirlpool intégrée (existant) côté plaque — 140,5 cm (mesuré)';
 box(5.55,3.87,6.95,4.22,1.57,1.97,M.white,{label:LB1});for(const x of [6.02,6.48])box(x-.002,4.22,x+.002,4.224,1.57,1.97,M.black,{cast:false});
 for(const x of [5.95,6.09,6.55])sphere(x,1.62,4.235,.012,M.gold);
-box(7.25,4.30,7.60,5.705,1.57,1.97,M.white,{label:LB2});box(7.246,5.0-.002,7.25,5.0+.002,1.57,1.97,M.black,{cast:false});for(const z of [4.92,5.08])sphere(7.235,1.62,z,.012,M.gold);
+box(7.25,4.30,7.60,5.705,1.57,2.41,M.white,{label:LB2+' — monte jusqu’au plafond (existant)'});box(7.246,5.0-.002,7.25,5.0+.002,1.57,2.41,M.black,{cast:false});for(const z of [4.92,5.08])sphere(7.235,1.62,z,.012,M.gold);
 box(7.27,4.75,7.60,5.25,1.50,1.57,M.black,{label:'Hotte Whirlpool tiroir (existante)'});
 box(7.25,4.03,7.60,4.30,1.57,1.97,M.white,{label:'Petite étagère ouverte (existante)'});box(7.27,4.05,7.58,4.28,1.70,1.715,M.white);box(7.27,4.05,7.58,4.28,1.83,1.845,M.white);box(7.27,4.05,7.58,4.28,1.585,1.84,std({color:0xd9d6cf,roughness:1}),{cast:false});
-const LR='Rangement haut invisible SANS PERÇAGE : caissons MDF sur mesure posés sur les meubles hauts jusqu’au plafond (44 cm) : patins antidérapants + 3M Dual Lock, calés au plafond par patins feutre · façades push-to-open couleur mur · ≈ 100–150 €';
-box(5.55,3.87,6.95,4.22,1.975,2.41,M.wall,{label:LR});box(7.25,4.03,7.60,5.705,1.975,2.41,M.wall,{label:LR});
-box(5.55,4.22,6.95,4.222,1.97,1.975,M.black,{cast:false});box(7.248,4.03,7.25,5.705,1.97,1.975,M.black,{cast:false});
-const JJ=std({color:0xb9b4ac,roughness:1});for(const x of [6.02,6.48])box(x-.0015,4.22,x+.0015,4.223,1.975,2.41,JJ,{cast:false});for(const z of [4.87,5.29])box(7.247,z-.0015,7.25,z+.0015,1.975,2.41,JJ,{cast:false});
+/* H42 : caissons MDF retirés (meuble au-dessus des plaques déjà jusqu'au plafond ; rien côté évier pour l'instant) */
 box(5.51,3.87,7.60,3.88,.9,1.45,VT,{cast:false,label:'Crédence carreaux blancs verticaux (existante)'});box(7.59,3.87,7.60,6.34,.9,1.45,VT,{cast:false,label:'Crédence carreaux blancs verticaux (existante)'});
 box(7.06,3.88,7.42,3.886,.95,1.40,M.white,{label:'Trappe de visite (gaine technique) dans la crédence — à laisser accessible'});
 for(const x of [6.4,6.7])box(x,3.88,x+.08,3.886,1.05,1.12,M.white,{cast:false});for(const z of [5.6,5.9,6.15])box(7.584,z,7.59,z+.08,1.05,1.12,M.white,{cast:false});
@@ -1271,11 +1268,11 @@ box(.85,6.05,2.25,6.75,.26,.28,M.glassTable,{label:'Table basse — plateau verr
 box(1.3,6.3,1.65,6.5,.28,.29,M.inox,{label:'Plateau inox'});cyl(1.95,6.57,.07,.28,.34,M.chrome,{r2:.09,label:'Coupe chromée'});box(1.0,6.15,1.22,6.45,.28,.32,M.ecru,{label:'Livres'});
 // meuble TV très bas en béton (h 28 cm) + TV murale basse
 // H9 : meuble TV brut — 3 parpaings couchés + verre, hauteur ≈ 21 cm, câbles cachés.
-{const tvb=new THREE.Group();scene.add(tvb);for(const x of [.70,1.55,2.40])block(tvb,x,.008,-4.20);}
-colliders.push([.40,4.0,2.70,4.42]);
-for(const x of [.62,.78,1.47,1.63,2.32,2.48])cyl(x,4.20,.018,.204,.209,M.black);
-box(.40,4.02,2.70,4.42,.209,.221,M.glassTable,{label:'Meuble TV : 3 parpaings 50 × 20 × 20 couchés + verre 230 × 40 cm (h ≈ 22 cm)'});
-box(1.41,4.15,1.69,4.25,.03,.08,M.black,{label:'Multiprise + boîtier à câbles cachés dans l’alvéole du parpaing central'});
+{const tvb=new THREE.Group();scene.add(tvb);for(const x of [.70,1.55,2.40])block(tvb,x,.008,-4.27);}
+colliders.push([.40,4.12,2.70,4.47]);
+for(const x of [.62,.78,1.47,1.63,2.32,2.48])cyl(x,4.27,.018,.204,.209,M.black);
+box(.40,4.12,2.70,4.47,.209,.221,M.glassTable,{label:'Meuble TV : 3 parpaings 50 × 20 × 20 couchés + verre 230 × 35 cm (h ≈ 22 cm), posé PAR-DESSUS la base plate du pied TV — PS5, HomePod, Apple TV, bougie'});
+box(1.41,4.22,1.69,4.32,.03,.08,M.black,{label:'Multiprise + boîtier à câbles cachés dans l’alvéole du parpaing central'});
 box(.64,4.0,2.46,4.012,1.58,2.31,M.black,{label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});{const mi=makeMirror(1.8,.71,{hi:900,label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});mi.rotation.y=Math.PI;mi.position.set(1.55,1.945,-4.014);scene.add(mi);}
 // assises au sol : poufs
 cyl(1.05,5.55,.25,0,.3,M.carmine,{solid:true,label:'Pouf velours carmin — face au canapé, symétrique du pouf cuir'});cyl(2.05,5.55,.25,0,.3,M.leather,{solid:true,label:'Pouf cuir noir — face au canapé, symétrique du pouf carmin'});
@@ -1312,15 +1309,16 @@ box(x0,z0,x1,z0+.02,.82,.86,M2);box(x0,z0,x1,z0+.02,.14,.18,M2);
 const cl=[M.carmine,M.ecru,M.linen,M.black];let k=0;for(const y of [.16,.495])for(let x=x0+.06;x<x1-.3;x+=.34){box(x,z0+.12,x+.28,z1-.08,y,y+.16+((k%2)*.05),cl[k%4],{label:'Vêtements pliés'});k++;}
 const LT='TV de la chambre (déjà possédée) sur pied autoportant : la base plate glisse sous le meuble inox (15 cm sous le meuble), écran au-dessus du plateau, face au lit';
 box(.84,5.01,1.80,5.045,1.07,1.63,M.tv,{label:LT});box(.85,5.009,1.79,5.01,1.08,1.62,M.screen,{label:LT});box(1.30,5.045,1.34,5.07,.02,1.5,M.black,{label:LT});
-box(1.12,4.59,1.50,4.81,.86,.87,M.carmine);cyl(1.85,4.72,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LT='TV Philips Ambilight 65" 65PUS8001 (144,6 × 83,8 cm) posée sur le meuble TV en parpaings + verre avec ses pieds d’origine — centrée sur le bloc de prises (160 cm du mur de la fenêtre), bas de l’écran à 29 cm, haut à 1,12 m';
-const LP='Pieds en arche d’origine de la TV (fournis), posés sur le verre du meuble — écartement 125 cm, aucun pied à acheter';
-for(const x of [.974,2.226]){box(x-.012,5.24,x+.012,5.50,.221,.232,M.black,{label:LP});box(x-.012,5.355,x+.012,5.375,.232,.30,M.black,{label:LP});}
-box(.877,5.33,2.323,5.42,.29,1.119,M.tv,{label:LT});box(.887,5.32,2.313,5.321,.30,1.109,M.screen,{label:LT});
-// appareils sur l'étagère basse de l'alcôve côté télé (prise double à 95 cm juste à côté) — HDMI 3 m sous goulotte
-box(3.05,5.20,3.40,5.46,.93,1.024,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 à plat sur l’étagère de l’alcôve (prise double à 95 cm à côté)'});
-box(3.12,5.52,3.22,5.62,.93,.961,M.black,{label:'Apple TV 4K 128 Go — concentrateur Maison (Thread / Matter) : indispensable pour les ampoules KAJPLATS'});
-cyl(3.22,5.78,.071,.93,1.10,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) — son de la TV + musique AirPlay'});
-box(2.86,5.16,3.03,5.172,.05,.08,M.white,{label:'Goulotte adhésive : câble HDMI alcôve → derrière le meuble TV'});}FIX1();
+box(1.12,4.59,1.50,4.81,.86,.87,M.carmine);cyl(1.85,4.72,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LT='TV Philips Ambilight 65" 65PUS8001 (144,6 × 83,8 cm) sur pied à base plate, au-dessus du meuble TV — centrée sur le bloc de prises (160 cm du mur de la fenêtre), bas de l’écran à 51 cm, haut à 1,34 m (centre 92,7 cm = cran haut du pied)';
+const LP='Pied TV KIMEX 030-1801 finition noyer (LDLC, 102,90 €) : base plate 6 mm glissée SOUS le meuble TV, colonne derrière le meuble, VESA 400 × 300 OK, 50 kg — câbles le long de la colonne puis cachés derrière le meuble';
+box(1.30,5.17,1.90,5.62,0,.006,M.black,{label:LP});box(1.52,5.18,1.68,5.25,.006,1.18,M.wood,{label:LP});box(1.30,5.25,1.90,5.27,.80,1.05,M.black,{label:LP});
+box(.877,5.27,2.323,5.36,.51,1.339,M.tv,{label:LT});box(.887,5.36,2.313,5.361,.52,1.329,M.screen,{label:LT});
+// sur le meuble TV
+box(.62,5.33,1.01,5.59,.221,.315,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 posée à plat sur le meuble TV'});box(.62,5.41,1.01,5.51,.226,.31,M.black);
+cyl(2.62,5.45,.071,.221,.389,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) sur le meuble TV — son de la TV via Apple TV'});cyl(2.62,5.45,.05,.389,.391,M.light);
+box(2.30,5.38,2.40,5.48,.221,.252,M.black,{label:'Apple TV 4K 128 Go — concentrateur Maison (Thread / Matter) pour les ampoules KAJPLATS'});
+cyl(1.95,5.50,.04,.221,.30,M.ecru,{label:'Bougie'});
+colliders.push([1.30,5.17,1.90,5.27]);}FIX1();
 FIX0();{const LA='Lampadaire arc IKEA SKAFTET (arceau noir, portée 143 cm, H max 214) + saladier BLANDA BLANK Ø 28 + KAJPLATS E27 — pied Ø 48 entre la plante et le canapé, lumière au-dessus du canapé';
 cyl(.70,8.30,.24,0,.035,M.black,{label:LA});
 const P=[[.70,.035,8.30],[.70,2.55,8.30],[1.95,2.55,8.15],[1.95,1.98,8.15]];
@@ -1904,7 +1902,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H41',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H42',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
