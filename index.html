@@ -1047,8 +1047,8 @@ floor(7.91,3.15,10.36,9.04,M.terrace,-.02,1.2);
 ceil(-.32,-.2,7.91,8.81);ceil(3.17,0,4.78,1.8,M.terracotta,H-.006);
 box(4.85,3.87,7.60,6.37,2.41,H-.002,M.wall,{parent:ceilings,cast:false,label:'Plafond de la cuisine plus bas : 2,41 m (mesuré) — 2,48 m dans le reste de l’appartement'});
 // façades et murs extérieurs
-wall(-.32,1.53,0,8.81,[[2.81,4.11,.45,2.25],[6.24,7.54,.45,2.25]]);
-windowAt('z',-.32,0,2.81,4.11,.45,2.25,{transom:.95});windowAt('z',-.32,0,6.24,7.54,.45,2.25,{transom:.95});
+wall(-.32,1.53,0,8.81,[[2.72,4.02,.47,2.24],[6.31,7.61,.47,2.24]]);
+windowAt('z',-.32,0,2.72,4.02,.47,2.24,{transom:.95});windowAt('z',-.32,0,6.31,7.61,.47,2.24,{transom:.95});
 wall(-.32,8.65,7.91,8.81);
 wall(7.60,1.48,7.91,6.61);wall(7.60,7.91,7.91,8.81);box(7.60,6.61,7.91,7.91,2.25,H,M.wall);
 box(7.60,6.61,7.91,7.91,0,.26,M.concrete,{label:'Seuil de la porte-fenêtre : on enjambe 26 cm (mesuré) — ouverture 130 × 199'});
@@ -1083,7 +1083,7 @@ box(3.17,0,3.63,.01,0,H,M.terracotta,{cast:false});box(4.53,0,4.78,.01,0,H,M.ter
 // H11 : portes battantes animées — viser + F. Pivot = charnière ; feuille modélisée le long d'un axe local.
 const hinged=[];
 function hingeDoor(px,pz,len,axis,mat,angOpen,open,label,col){const g=new THREE.Group();g.position.set(px,0,-pz);scene.add(g);
- const leaf=new THREE.Mesh(axis==='x'?new THREE.BoxGeometry(len,2.08,.04):new THREE.BoxGeometry(.04,2.08,len),mat);leaf.position.set(axis==='x'?-len/2:0,1.04,axis==='x'?0:len/2);leaf.castShadow=leaf.receiveShadow=true;g.add(leaf);
+ const leaf=new THREE.Mesh(axis==='x'?new THREE.BoxGeometry(len,(len<.86?2.02:2.08),.04):new THREE.BoxGeometry(.04,(len<.86?2.02:2.08),len),mat);leaf.position.set(axis==='x'?-len/2:0,(len<.86?1.01:1.04),axis==='x'?0:len/2);leaf.castShadow=leaf.receiveShadow=true;g.add(leaf);
  const d={g,leaf,angOpen,open,t:open?1:0,col,label};leaf.userData.label=label+' — viser + F pour ouvrir / fermer';leaf.userData.hinge=d;labelled.push(leaf);hinged.push(d);if(!open)colliders.push(col);{const W=axis==='x'?col[2]-col[0]:col[3]-col[1];const t=new THREE.Mesh(new THREE.PlaneGeometry(W-.06,2.0),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));t.position.set((col[0]+col[2])/2,1.02,-(col[1]+col[3])/2);if(axis!=='x')t.rotation.y=Math.PI/2;scene.add(t);t.userData.hinge=d;t.userData.label=label+' — viser + F pour ouvrir / fermer';labelled.push(t);}g.rotation.y=open?angOpen:0;return d;}
 function toggleHinge(d){d.open=!d.open;const i=colliders.indexOf(d.col);if(d.open&&i>=0)colliders.splice(i,1);if(!d.open&&i<0){const c=d.col;if(player.x>c[0]-R&&player.x<c[2]+R&&player.z>c[1]-R&&player.z<c[3]+R){d.open=true;return;}colliders.push(c);}}
 // porte d'entrée 90 cm, à 46 cm du mur côté chambre (lecture de ta cote 1,36 = mur → bord opposé)
@@ -1094,9 +1094,9 @@ const frontDoor=hingeDoor(4.53,-.1,.9,'x',M.terracotta,-Math.PI/2,false,'Porte d
 // palier (visible porte ouverte)
 floor(3.1,-1.8,4.9,-.2,M.tile);box(3.0,-1.95,5.0,-1.8,0,H,M.wall);box(3.0,-1.95,3.1,-.2,0,H,M.wall);box(4.9,-1.95,5.0,-.2,0,H,M.wall);box(3.0,-1.95,5.0,-.2,H,H+.1,M.wall);
 // chambre : porte 90 (mesurée) dans la cloison du couloir, s'ouvre dans la chambre
-hingeDoor(3.135,4.54,.87,'z',M.white,Math.PI/2,true,'Porte de la chambre (s’ouvre côté couloir)',[3.09,3.67,3.18,4.54]);
+hingeDoor(3.135,4.54,.825,'z',M.white,Math.PI/2,true,'Porte de la chambre — vantail 82,5 × 202 (mesuré) — s’ouvre côté couloir',[3.09,3.67,3.18,4.54]);
 // salle de bain : porte 90 (mesurée), s'ouvre dans la salle de bain
-hingeDoor(4.835,3.79,.85,'z',M.white,-Math.PI/2,true,'Porte de la salle de bain (s’ouvre côté entrée)',[4.78,2.94,4.89,3.79]);
+hingeDoor(4.835,3.79,.825,'z',M.white,-Math.PI/2,true,'Porte de la salle de bain — vantail 82,5 × 202 (mesuré) — s’ouvre côté entrée',[4.78,2.94,4.89,3.79]);
 // claustra lattes bois entre couloir et frigo (longueur non mesurée : arrêté au nu du frigo)
 for(let i=0;i<8;i++){const z=4.49+i*.0893;box(4.85,z,4.91,z+.045,0,H,M.wood,{solid:true,label:'Claustra en lattes de bois (existant) — 67,5 cm (mesuré), s’arrête au niveau de la cloison du salon'});}
 // radiateurs (dimensions mesurées, emplacements à confirmer)
@@ -1241,7 +1241,7 @@ floor(4.15,5.9,6.95,8.0,M.rug,.006,99);
 // ================= SALON — bas & cosy (vidéo 59–74 s) =================
 FIX0();
 // H35 : les 2 alcôves de part et d'autre du passage (comme avant) — profondeur 28 cm, largeurs à mesurer
-box(3.09,5.93,3.42,GAL0,0,H,M.wall,{solid:true});box(3.09,GAL1,3.42,7.86,0,H,M.wall,{solid:true});
+box(3.03,5.93,3.42,GAL0,0,H,M.wall,{solid:true});box(3.03,GAL1,3.42,7.86,0,H,M.wall,{solid:true});
 for(const [a,b,nm] of [[5.16,5.93,'côté télé : 77 × 33 cm, toute hauteur'],[7.86,8.65,'côté canapé : 79 × 33 cm, toute hauteur']]){
  for(const y of [.9,1.3,1.7,2.1]){box(3.09,a+.01,3.42,b-.01,y,y+.03,M.wood,{label:'Alcôve '+nm+' — étagères bois sur équerres noires (existantes)'});for(const z of [a+.12,b-.12])box(3.38,z-.012,3.42,z+.012,y-.12,y,M.black);}
 }
@@ -1271,19 +1271,7 @@ box(.85,6.05,2.25,6.75,.26,.28,M.glassTable,{label:'Table basse — plateau verr
 box(1.3,6.3,1.65,6.5,.28,.29,M.inox,{label:'Plateau inox'});cyl(1.95,6.57,.07,.28,.34,M.chrome,{r2:.09,label:'Coupe chromée'});box(1.0,6.15,1.22,6.45,.28,.32,M.ecru,{label:'Livres'});
 // meuble TV très bas en béton (h 28 cm) + TV murale basse
 // H9 : meuble TV brut — 3 parpaings couchés + verre, hauteur ≈ 21 cm, câbles cachés.
-{const tvb=new THREE.Group();scene.add(tvb);for(const x of [.70,1.55,2.40])block(tvb,x,.008,-4.20);}
-colliders.push([.40,4.0,2.70,4.42]);
-for(const x of [.62,.78,1.47,1.63,2.32,2.48])cyl(x,4.20,.018,.204,.209,M.black);
-box(.40,4.02,2.70,4.42,.209,.221,M.glassTable,{label:'Meuble TV : 3 parpaings 50 × 20 × 20 couchés + verre 230 × 40 cm (h ≈ 22 cm)'});
-box(1.41,4.15,1.69,4.25,.03,.08,M.black,{label:'Multiprise + boîtier à câbles cachés dans l’alvéole du parpaing central'});
-box(1.535,4.0,1.565,4.018,.221,.46,M.white,{label:'Goulotte peinte couleur mur, cachée derrière la TV : câbles TV → meuble, invisibles'});
-box(.64,4.0,2.46,4.012,1.27,2.0,M.black,{label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});{const mi=makeMirror(1.8,.71,{hi:900,label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});mi.rotation.y=Math.PI;mi.position.set(1.55,1.635,-4.014);scene.add(mi);}
-box(.94,4.07,2.16,4.11,.46,1.16,M.tv,{label:'TV Philips Ambilight 55" d’occasion, fixée bas au mur — l’Ambilight éclaire le mur derrière'});box(1.35,4.0,1.75,4.07,.66,.96,M.black);
-cyl(1.55,4.24,.071,.221,.389,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) — son de la TV via Apple TV + musique AirPlay'});
-cyl(1.55,4.24,.05,.389,.391,M.light,{cast:false});
-box(2.22,4.16,2.32,4.26,.221,.252,M.black,{label:'Apple TV 4K 128 Go — concentrateur Maison (Thread / Matter)'});
-sphere(2.55,.31,4.22,.08,M.chrome,{sy:.7,label:'Lampe champignon chromée (ampoule connectée)'});cyl(2.55,4.22,.014,.221,.26,M.chrome);
-box(.55,4.12,.85,4.3,.221,.231,M.inox,{label:'Plateau inox (style Aleyè)'});
+box(.64,4.0,2.46,4.012,1.58,2.31,M.black,{label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});{const mi=makeMirror(1.8,.71,{hi:900,label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});mi.rotation.y=Math.PI;mi.position.set(1.55,1.945,-4.014);scene.add(mi);}
 // assises au sol : poufs
 cyl(1.05,5.55,.25,0,.3,M.carmine,{solid:true,label:'Pouf velours carmin — face au canapé, symétrique du pouf cuir'});cyl(2.05,5.55,.25,0,.3,M.leather,{solid:true,label:'Pouf cuir noir — face au canapé, symétrique du pouf carmin'});
 // art posé bas, lampadaire, rideaux, plante
@@ -1311,15 +1299,28 @@ floor(2.3,.6,3.05,2.0,M.carmine,.006);
  const g=new THREE.Group();g.position.set(2.975,0,-1.2);g.rotation.z=-.07;scene.add(g);
  const fr=new THREE.Mesh(new THREE.BoxGeometry(.025,1.72,.64),M.black);fr.position.set(.016,.86,0);g.add(fr);fr.userData.label=LP;labelled.push(fr);
  const mi=makeMirror(.6,1.68,{label:LP});mi.rotation.y=-Math.PI/2;mi.position.set(.002,.86,0);g.add(mi);colliders.push([2.9,.85,3.1,1.55]);}
-FIX0();{const L='Meuble inox pro ouvert 150 × 63 × 86 (annonce Leboncoin 90 €) — 2 niveaux réglables · à 3 cm du radiateur · 64 cm de passage au pied du lit · prise près de la fenêtre laissée libre';const x0=.57,x1=2.07,z0=4.47,z1=5.10,M2=M.inox;
+FIX0();{const L='Meuble inox pro ouvert 150 × 63 × 86 (annonce Leboncoin 90 €) — 2 niveaux réglables · à 3 cm du radiateur · décollé de 3 cm du mur (bloc de prises derrière, à 84 cm de l’angle) · 61 cm de passage au pied du lit';const x0=.57,x1=2.07,z0=4.44,z1=5.07,M2=M.inox;
 for(const x of [x0+.04,(x0+x1)/2,x1-.04])for(const z of [z0+.05,z1-.05])cyl(x,z,.022,0,.15,M2,{label:L});
 box(x0,z0,x1,z1,.84,.86,M2,{solid:true,label:L});box(x0,z0,x0+.012,z1,.14,.86,M2,{label:L});box(x1-.012,z0,x1,z1,.14,.86,M2,{label:L});
 box(x0,z1-.012,x1,z1,.14,.86,M2,{label:L});box(x0,z0,x1,z1,.14,.16,M2,{label:L});box(x0+.012,z0+.02,x1-.012,z1-.012,.48,.495,M2,{label:L});
 box(x0,z0,x1,z0+.02,.82,.86,M2);box(x0,z0,x1,z0+.02,.14,.18,M2);
 const cl=[M.carmine,M.ecru,M.linen,M.black];let k=0;for(const y of [.16,.495])for(let x=x0+.06;x<x1-.3;x+=.34){box(x,z0+.12,x+.28,z1-.08,y,y+.16+((k%2)*.05),cl[k%4],{label:'Vêtements pliés'});k++;}
 const LT='TV de la chambre (déjà possédée) sur pied autoportant : la base plate glisse sous le meuble inox (15 cm sous le meuble), écran au-dessus du plateau, face au lit';
-box(.84,5.04,1.80,5.075,1.07,1.63,M.tv,{label:LT});box(.85,5.039,1.79,5.04,1.08,1.62,M.screen,{label:LT});box(1.30,5.075,1.34,5.10,.02,1.5,M.black,{label:LT});
-box(1.12,4.62,1.50,4.84,.86,.87,M.carmine);cyl(1.85,4.75,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LP='Penderie maison sans perçage : 2 barres télescopiques sol-plafond (2 à 3 m, Castorama) + tringle Ø 20 mm à 1,70 m — 90 cm de barre ≈ 20 cintres fins';
+box(.84,5.01,1.80,5.045,1.07,1.63,M.tv,{label:LT});box(.85,5.009,1.79,5.01,1.08,1.62,M.screen,{label:LT});box(1.30,5.045,1.34,5.07,.02,1.5,M.black,{label:LT});
+box(1.12,4.59,1.50,4.81,.86,.87,M.carmine);cyl(1.85,4.72,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LT='TV Philips Ambilight 75" (75PUS8500, ≈ 168 × 97 cm) sur pied au sol VESA — centrée sur le bloc de prises (160 cm du mur de la fenêtre), bas de l’écran à 55 cm';
+const LP='Pied TV au sol VESA 600 × 400 (32–75", 50 kg) — base 80 × 44, câbles dans la colonne, sans perçage';
+box(1.20,5.18,2.00,5.62,0,.03,M.black,{label:LP});box(1.57,5.20,1.63,5.26,.03,1.30,M.black,{label:LP});box(1.30,5.20,1.90,5.24,1.00,1.12,M.black,{label:LP});
+box(.762,5.27,2.438,5.33,.55,1.514,M.tv,{label:LT});box(.772,5.33,2.428,5.331,.56,1.504,M.screen,{label:LT});
+box(1.22,5.27,1.98,5.60,.25,.262,M.glassTable,{label:'Tablette du pied : Apple TV + HomePod + PS5'});
+box(1.25,5.32,1.64,5.58,.262,.356,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 posée à plat'});
+cyl(1.80,5.44,.071,.262,.43,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) — son de la TV via Apple TV + musique AirPlay'});
+box(1.68,5.30,1.78,5.40,.262,.293,M.black,{label:'Apple TV 4K 128 Go — concentrateur Maison (Thread / Matter) : indispensable pour les ampoules KAJPLATS'});
+colliders.push([1.20,5.16,2.00,5.62]);}FIX1();
+FIX0();{const pr=(x0,x1,z,y,face,L)=>{for(let x=x0;x<x1-.01;x+=.08){box(x+.004,face>0?z:z-.012,x+.076,face>0?z+.012:z,y,y+.076,M.white,{label:L});box(x+.03,face>0?z-.001:z-.013,x+.046,face>0?z:z-.012,y+.03,y+.046,M.black);}};
+pr(1.36,1.84,5.16,.24,1,'Bloc de prises TV 48 cm (mesuré) — milieu à 160 cm du mur de la fenêtre, à 24 cm du sol');
+pr(3.19,3.35,5.16,.95,1,'Prise double 16 cm (mesurée) — dans l’alcôve côté télé, à 7 cm du fond, à 95 cm du sol');
+pr(.84,1.25,5.12,.24,-1,'Bloc de prises chambre 41 cm (mesuré) — à 84 cm de l’angle fenêtre, à 24 cm du sol (derrière le meuble inox)');}FIX1();
+FIX0();{const LP='Penderie maison sans perçage : 2 barres télescopiques sol-plafond (2 à 3 m, Castorama) + tringle Ø 20 mm à 1,70 m — 90 cm de barre ≈ 20 cintres fins';
 for(const z of [5.07,4.17]){cyl(.30,z,.016,0,2.48,M.chrome,{label:LP});cyl(.30,z,.045,0,.02,M.black,{label:LP});cyl(.30,z,.045,2.46,2.48,M.black,{label:LP});}
 box(.29,4.17,.31,5.07,1.69,1.71,M.chrome,{label:LP});
 const cols=[0x1c1c1e,0x8a6b4a,0x7a0019,0xe9e5dc,0x2b3a55,0x111111,0xd8d2c4,0x5a5a5a];
@@ -1349,8 +1350,8 @@ box(4.36,.25,4.39,.36,1.35,1.5,M.white,{label:'Interphone'});
 
 // ================= SALLE DE BAIN + WC — H34 d'après la vidéo =================
 FIX0();
-box(6.90,2.08,7.60,3.80,0,.58,M.porcelain,{solid:true,label:'Baignoire (existante) — tablier carrelé'});box(6.98,2.16,7.52,3.72,.5,.585,std({color:0xe9eef0,roughness:.1}));box(6.895,2.08,6.90,3.80,.02,.56,M.bathtile,{cast:false});
-box(7.59,2.04,7.60,3.80,0,2.1,M.bathtile,{cast:false});box(6.90,3.79,7.60,3.80,0,2.1,M.bathtile,{cast:false});box(6.90,2.04,6.98,2.08,0,2.1,M.bathtile,{cast:false});
+box(6.90,2.12,7.60,3.80,0,.58,M.porcelain,{solid:true,label:'Baignoire (existante) 168 × 70 (mesurée) — tablier carrelé'});box(6.98,2.20,7.52,3.72,.5,.585,std({color:0xe9eef0,roughness:.1}));box(6.895,2.12,6.90,3.80,.02,.56,M.bathtile,{cast:false});
+box(7.59,2.08,7.60,3.80,0,2.1,M.bathtile,{cast:false});box(6.90,3.79,7.60,3.80,0,2.1,M.bathtile,{cast:false});box(6.90,2.08,6.98,2.12,0,2.1,M.bathtile,{cast:false});
 {const XV=6.93;box(XV-.01,2.95,XV+.01,3.79,.58,2.05,M.glass,{cast:false,label:'Pare-baignoire verrière noire (existant) — côté douche'});
  for(const z of [2.95,3.23,3.51,3.78])box(XV-.015,z-.012,XV+.015,z+.012,.58,2.05,M.black);for(const y of [.58,1.05,1.55,2.03])box(XV-.015,2.95,XV+.015,3.79,y,y+.024,M.black);box(XV-.015,2.95,XV+.015,3.37,1.3,1.32,M.black);box(XV-.015,3.36,XV+.015,3.38,1.3,2.05,M.black);}
 cyl(7.56,3.40,.012,1.0,1.95,M.chrome,{label:'Barre de douche + mitigeur (existants)'});box(7.53,3.36,7.59,3.44,.95,1.02,M.chrome);
@@ -1399,7 +1400,6 @@ FIX1();
  box(2.75,4.55,3.03,4.85,.672,.68,M.inox,{label:'Petit plateau inox + 4 verres à whisky en cristal'});
  for(const [x,z] of [[2.82,4.62],[2.96,4.62],[2.82,4.78],[2.96,4.78]])lathe([[0,0],[.034,0],[.036,.004],[.036,.085],[.034,.085],[.03,.008],[0,.008]],10,crystal,x,.68,z,'Verre à whisky en cristal');}
 // PS5 posée à plat sur le meuble TV
-box(.9,4.12,1.29,4.38,.221,.315,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 posée à plat sur le meuble TV (câbles par l’alvéole du parpaing)'});box(.9,4.2,1.29,4.3,.226,.31,M.black);
 // H28 : détecteurs de présence (6) — allument la pièce en entrant si elle est éteinte, l'éteignent après quelques minutes sans présence
 {const FP='Détecteur de présence Aqara FP300 (radar mmWave + infrarouge, sur piles, Matter/Thread → Maison) — détecte aussi quand on ne bouge pas · ≈ 45–50 €';
  const MS='Détecteur de mouvement IKEA MYGGSPRAY (Matter/Thread → Maison via l’Apple TV, IP67) — allume la pièce au passage si elle est éteinte (lumière douce la nuit), éteint seul après 2–5 min · ≈ 8 €';
@@ -1444,10 +1444,10 @@ cyl(9.95,7.9,.22,0,.5,M.steel,{solid:true,label:'Olivier'});cyl(9.95,7.9,.03,.5,
 box(7.82,4.3,7.84,4.45,1.9,2.0,M.black);
 
 // ================= LUMINAIRES (ampoules connectées) =================
-function pendant(x,z,drop,kind,label){cyl(x,z,.005,H-drop,H,M.black,{cast:false});let shade;if(kind==='dome'){shade=cyl(x,z,.2,H-drop-.16,H-drop,M.steel,{r2:.04,seg:32,label});}else if(kind==='bulb'){shade=sphere(x,H-drop-.06,z,.065,M.light,{cast:false,label});}else{shade=cyl(x,z,.14,H-drop-.04,H-drop,M.chrome,{label});}
+function pendant(x,z,drop,kind,label){cyl(x,z,.005,H-drop,H,M.black,{cast:false});let shade;if(kind==='dome'){shade=cyl(x,z,.2,H-drop-.16,H-drop,M.steel,{r2:.04,seg:32,label});}else if(kind==='bowl'){shade=cyl(x,z,.14,H-drop-.13,H-drop,M.chrome,{r2:.115,seg:40,label});sphere(x,H-drop-.09,z,.045,M.light,{cast:false});}else if(kind==='bulb'){shade=sphere(x,H-drop-.06,z,.065,M.light,{cast:false,label});}else{shade=cyl(x,z,.14,H-drop-.04,H-drop,M.chrome,{label});}
  const bulb=sphere(x,H-drop-(kind==='dome'?.15:.08),z,.035,M.light,{cast:false});const L=new THREE.PointLight(0xffd29a,0,6,2);L.position.set(x,H-drop-.25,-z);scene.add(L);lamps.push(L);}
-pendant(1.55,5.95,.85,'dome','Suspension métal brossé basse (ampoule connectée)');
-pendant(1.55,1.9,.5,'dome','Suspension chambre (ampoule connectée)');pendant(3.82,1.0,.05,'flat','Plafonnier entrée (connecté)');pendant(3.82,3.0,.05,'flat','Plafonnier couloir (connecté)');pendant(6.0,2.85,.45,'bulb','Ampoule nue — salle de bain');
+pendant(1.55,5.95,.85,'bowl','Suspension maison : saladier inox IKEA BLANDA BLANK Ø 28 cm percé + ampoule connectée KAJPLATS E27');
+pendant(1.55,1.9,.5,'bowl','Suspension chambre : saladier inox IKEA BLANDA BLANK Ø 28 cm + ampoule connectée KAJPLATS E27');pendant(3.82,1.0,.05,'flat','Plafonnier entrée (connecté)');pendant(3.82,3.0,.05,'flat','Plafonnier couloir (connecté)');pendant(6.0,2.85,.45,'bulb','Ampoule nue — salle de bain');
 {const L=new THREE.PointLight(0xffc98a,0,5,2);L.position.set(.24,1.45,-7.12);scene.add(L);lamps.push(L);}
 for(const x of [.55,2.55]){const L=new THREE.PointLight(0xffc98a,0,3,2);L.position.set(x,1.0,-.3);scene.add(L);lamps.push(L);}
 {const L=new THREE.PointLight(0xffd8a0,0,5,2);L.position.set(9.2,2.2,-6.6);scene.add(L);lamps.push(L);}
@@ -1486,7 +1486,7 @@ glow('studio','vert',3.5,.9,[5.32,.45,8.275]);ledLight('studio',4.6,.6,7.9,3.2);
 strip(.35,8.20,2.65,8.235,.0,'Salon : profilé au sol derrière le canapé, éclaire le mur vers le haut — câble dans la plinthe','salon');
 glow('salon','vert',2.5,1.5,[1.5,.75,8.277]);ledLight('salon',.9,.35,8.24,3);ledLight('salon',2.1,.35,8.24,3);
 // salon : profilé au sol derrière le meuble TV, sous la TV
-strip(.45,4.005,2.65,4.025,.0,'Salon : profilé au sol derrière le meuble TV — alimentation branchée dans la multiprise cachée','salon');
+strip(.45,4.005,2.65,4.025,.0,'Salon : bande LED IKEA ORMANÄS (connectée) au sol derrière la TV — branchée sur le bloc de prises TV','salon');
 glow('salon','vert',2.4,1.0,[1.55,.5,4.004]);ledLight('salon',1.55,.4,4.3,2.6);
 // Ambilight : derrière la TV (halo autour de l'écran)
 glow('amb','radial',2.3,1.6,[1.55,.81,4.003]);ledLight('amb',1.55,.81,4.05,2.8);
@@ -1510,7 +1510,7 @@ strip(8.1,8.18,10.05,8.205,.35,'Terrasse : éclairage extérieur en option, mat�
 box(6.30,7.79,6.33,7.82,.06,.69,M.black,{label:'Câble basse tension en goulotte noire derrière le pied du bureau'});
 FIX0();
 box(3.082,3.44,3.10,3.51,1.10,1.18,M.white,{label:'IKEA BILRESA (chambre) — sur le mur, à côté de la porte côté poignée : Nuit / Tout éteint'});
-box(3.072,7.74,3.09,7.81,1.10,1.18,M.white,{label:'IKEA BILRESA (salon) — sur la cloison à côté du passage, côté salon : Soirée / Cinéma'});
+box(3.012,7.74,3.03,7.81,1.10,1.18,M.white,{label:'IKEA BILRESA (salon) — sur la cloison à côté du passage, côté salon : Soirée / Cinéma'});
 FIX1();
 
 // H9 : rideaux velours carmin, plis réguliers, rails plafond fins, rangés hors des ouvertures.
@@ -1521,8 +1521,8 @@ function curtain(axis,a,b,c,stack,label){const g=new THREE.Group();scene.add(g);
 FIX0();
 curtain('z',6.37,8.62,7.45,'end','Rideau acoustique velours carmin (porte-fenêtre terrasse) — 1 seul pan sur tringle extensible SANS PERÇAGE, calée entre le rebord du faux-plafond de la cuisine et le mur du studio · ouvert : rangé derrière le radiateur');
 curtain('x',3.19,4.83,4.62,'start','Rideau acoustique velours carmin (séparation entrée) — 1 pan, rangé contre le mur');
-curtain('z',6.04,7.74,.15,'both','Rideau acoustique velours carmin (fenêtre salon) — même tissu que le studio');
-curtain('z',2.61,4.31,.15,'both','Rideau acoustique velours carmin (fenêtre chambre) — même tissu, occultant');
+curtain('z',6.21,7.71,.15,'both','Rideau acoustique velours carmin (fenêtre salon 130 × 177, bas à 47 — mesurée) — même tissu que le studio');
+curtain('z',2.62,4.12,.15,'both','Rideau acoustique velours carmin (fenêtre chambre 130 × 177, bas à 47 — mesurée) — même tissu, occultant');
 curtain('z',5.97,8.62,3.63,'end','Rideau acoustique velours carmin (passage du salon, côté studio) — 1 seul pan, rail jusqu’à l’angle du mur · ouvert : rangé dans l’angle derrière l’enceinte · fermé : isole le studio du salon');
 FIX1();
 function curtainPanel(o,p0,p1,full){const h0=.02,h1=2.435,seg=Math.max(24,Math.round(full*40));const geo=new THREE.PlaneGeometry(1,h1-h0,seg,1);const pos=geo.attributes.position;const w=p1-p0;const folds=Math.max(3,Math.round(full*7));const amp=Math.min(.075,.025*Math.max(1,full/w));
@@ -1892,7 +1892,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H37',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H39',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
