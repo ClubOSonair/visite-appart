@@ -1271,6 +1271,11 @@ box(.85,6.05,2.25,6.75,.26,.28,M.glassTable,{label:'Table basse — plateau verr
 box(1.3,6.3,1.65,6.5,.28,.29,M.inox,{label:'Plateau inox'});cyl(1.95,6.57,.07,.28,.34,M.chrome,{r2:.09,label:'Coupe chromée'});box(1.0,6.15,1.22,6.45,.28,.32,M.ecru,{label:'Livres'});
 // meuble TV très bas en béton (h 28 cm) + TV murale basse
 // H9 : meuble TV brut — 3 parpaings couchés + verre, hauteur ≈ 21 cm, câbles cachés.
+{const tvb=new THREE.Group();scene.add(tvb);for(const x of [.70,1.55,2.40])block(tvb,x,.008,-4.20);}
+colliders.push([.40,4.0,2.70,4.42]);
+for(const x of [.62,.78,1.47,1.63,2.32,2.48])cyl(x,4.20,.018,.204,.209,M.black);
+box(.40,4.02,2.70,4.42,.209,.221,M.glassTable,{label:'Meuble TV : 3 parpaings 50 × 20 × 20 couchés + verre 230 × 40 cm (h ≈ 22 cm)'});
+box(1.41,4.15,1.69,4.25,.03,.08,M.black,{label:'Multiprise + boîtier à câbles cachés dans l’alvéole du parpaing central'});
 box(.64,4.0,2.46,4.012,1.58,2.31,M.black,{label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});{const mi=makeMirror(1.8,.71,{hi:900,label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});mi.rotation.y=Math.PI;mi.position.set(1.55,1.945,-4.014);scene.add(mi);}
 // assises au sol : poufs
 cyl(1.05,5.55,.25,0,.3,M.carmine,{solid:true,label:'Pouf velours carmin — face au canapé, symétrique du pouf cuir'});cyl(2.05,5.55,.25,0,.3,M.leather,{solid:true,label:'Pouf cuir noir — face au canapé, symétrique du pouf carmin'});
@@ -1307,21 +1312,20 @@ box(x0,z0,x1,z0+.02,.82,.86,M2);box(x0,z0,x1,z0+.02,.14,.18,M2);
 const cl=[M.carmine,M.ecru,M.linen,M.black];let k=0;for(const y of [.16,.495])for(let x=x0+.06;x<x1-.3;x+=.34){box(x,z0+.12,x+.28,z1-.08,y,y+.16+((k%2)*.05),cl[k%4],{label:'Vêtements pliés'});k++;}
 const LT='TV de la chambre (déjà possédée) sur pied autoportant : la base plate glisse sous le meuble inox (15 cm sous le meuble), écran au-dessus du plateau, face au lit';
 box(.84,5.01,1.80,5.045,1.07,1.63,M.tv,{label:LT});box(.85,5.009,1.79,5.01,1.08,1.62,M.screen,{label:LT});box(1.30,5.045,1.34,5.07,.02,1.5,M.black,{label:LT});
-box(1.12,4.59,1.50,4.81,.86,.87,M.carmine);cyl(1.85,4.72,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LT='TV Philips Ambilight 65" 65PUS8001 (144,6 × 83,8 cm) sur pied au sol VESA — centrée sur le bloc de prises (160 cm du mur de la fenêtre), bas de l’écran à 55 cm';
-const LP='Pied TV bois ADEQWAT Pablo 40–65", 30 kg, cache-câble intégré (Boulanger) — sans tablette, câbles dans la colonne, sans perçage';
-for(let k=0;k<24;k++){const t=k/23;for(const [xa,za,xb,zb] of [[1.15,5.60,1.48,5.25],[2.05,5.60,1.72,5.25],[1.60,5.20,1.60,5.22]]){const x=xa+(xb-xa)*t,z=za+(zb-za)*t,y=t*1.45;cyl(x,z,.018,y,y+.07,M.wood,{label:LP});}}
-box(1.30,5.22,1.90,5.26,.95,1.10,M.black,{label:LP});
-box(.877,5.27,2.323,5.33,.55,1.388,M.tv,{label:LT});box(.887,5.33,2.313,5.331,.56,1.378,M.screen,{label:LT});
-colliders.push([1.15,5.16,2.05,5.62]);
+box(1.12,4.59,1.50,4.81,.86,.87,M.carmine);cyl(1.85,4.72,.07,.86,1.11,M.ecru,{r2:.04,label:'Lampe céramique (ampoule connectée)'});}FIX1();FIX0();{const LT='TV Philips Ambilight 65" 65PUS8001 (144,6 × 83,8 cm) posée sur le meuble TV en parpaings + verre avec ses pieds d’origine — centrée sur le bloc de prises (160 cm du mur de la fenêtre), bas de l’écran à 29 cm, haut à 1,12 m';
+const LP='Pieds en arche d’origine de la TV (fournis), posés sur le verre du meuble — écartement 125 cm, aucun pied à acheter';
+for(const x of [.974,2.226]){box(x-.012,5.24,x+.012,5.50,.221,.232,M.black,{label:LP});box(x-.012,5.355,x+.012,5.375,.232,.30,M.black,{label:LP});}
+box(.877,5.33,2.323,5.42,.29,1.119,M.tv,{label:LT});box(.887,5.32,2.313,5.321,.30,1.109,M.screen,{label:LT});
 // appareils sur l'étagère basse de l'alcôve côté télé (prise double à 95 cm juste à côté) — HDMI 3 m sous goulotte
 box(3.05,5.20,3.40,5.46,.93,1.024,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 à plat sur l’étagère de l’alcôve (prise double à 95 cm à côté)'});
 box(3.12,5.52,3.22,5.62,.93,.961,M.black,{label:'Apple TV 4K 128 Go — concentrateur Maison (Thread / Matter) : indispensable pour les ampoules KAJPLATS'});
 cyl(3.22,5.78,.071,.93,1.10,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) — son de la TV + musique AirPlay'});
-box(1.60,5.16,3.03,5.172,.05,.08,M.white,{label:'Goulotte adhésive peinte : câble HDMI 3 m alcôve → TV, invisible'});}FIX1();
+box(2.86,5.16,3.03,5.172,.05,.08,M.white,{label:'Goulotte adhésive : câble HDMI alcôve → derrière le meuble TV'});}FIX1();
 FIX0();{const LA='Lampadaire arc IKEA SKAFTET (arceau noir, portée 143 cm, H max 214) + saladier BLANDA BLANK Ø 28 + KAJPLATS E27 — pied Ø 48 entre la plante et le canapé, lumière au-dessus du canapé';
 cyl(.70,8.30,.24,0,.035,M.black,{label:LA});
 const P=[[.70,.035,8.30],[.70,2.55,8.30],[1.95,2.55,8.15],[1.95,1.98,8.15]];
-for(let k=0;k<=60;k++){const t=k/60,u=1-t;const b=(i)=>u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i];sphere(b(0),b(1),b(2),.011,M.black,{label:LA});}
+{const crv=new THREE.CubicBezierCurve3(...P.map(p=>new THREE.Vector3(p[0],p[1],-p[2])));const m=new THREE.Mesh(new THREE.TubeGeometry(crv,96,.012,12,false),M.black);place(m,{label:LA});
+const c2=new THREE.CubicBezierCurve3(new THREE.Vector3(.70,.035,-8.30),new THREE.Vector3(.70,.40,-8.30),new THREE.Vector3(.70,.80,-8.30),new THREE.Vector3(.70,1.10,-8.30));place(new THREE.Mesh(new THREE.TubeGeometry(c2,8,.016,12,false),M.black),{label:LA});}
 shade:{cyl(1.95,8.15,.14,1.85,1.98,M.chrome,{r2:.115,seg:40,label:LA});sphere(1.95,1.89,8.15,.045,M.light,{cast:false});}
 colliders.push([.46,8.06,.94,8.54]);}FIX1();
 FIX0();{const pr=(x0,x1,z,y,face,L)=>{for(let x=x0;x<x1-.01;x+=.08){box(x+.004,face>0?z:z-.012,x+.076,face>0?z+.012:z,y,y+.076,M.white,{label:L});box(x+.03,face>0?z-.001:z-.013,x+.046,face>0?z:z-.012,y+.03,y+.046,M.black);}};
@@ -1900,7 +1904,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H40',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H41',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
