@@ -1269,9 +1269,9 @@ FIX1();
 floor(.35,4.65,2.65,7.6,M.rug,.006,99);
 colliders.push([.3,7.17,2.7,8.18]);
 // table basse : 2 blocs béton + plateau verre (h 28 cm)
-box(.95,6.2,1.25,6.6,.006,.26,M.concrete,{solid:true,label:'Table basse — bloc béton'});box(1.85,6.2,2.15,6.6,.006,.26,M.concrete,{solid:true,label:'Table basse — bloc béton'});
-box(.85,6.05,2.25,6.75,.26,.28,M.glassTable,{label:'Table basse — plateau verre 140 × 70 sur 2 blocs béton (h 28 cm)'});
-box(1.3,6.3,1.65,6.5,.28,.29,M.inox,{label:'Plateau inox'});cyl(1.95,6.57,.07,.28,.34,M.chrome,{r2:.09,label:'Coupe chromée'});box(1.0,6.15,1.22,6.45,.28,.32,M.ecru,{label:'Livres'});
+for(const x of [1.0,1.9])for(const [y0,y1] of [[.006,.204],[.206,.404]])box(x,6.15,x+.2,6.65,y0,y1,M.concrete,{solid:true,label:'Table basse — 2 piles de 2 parpaings 50 × 20 × 20 couchés + plateau verre trempé fumé 120 × 70 (Castorama) — h ≈ 41 cm = assise du LC3'});
+box(.95,6.05,2.15,6.75,.404,.414,M.glassTable,{label:'Table basse — 2 piles de 2 parpaings 50 × 20 × 20 couchés + plateau verre trempé fumé 120 × 70 (Castorama) — h ≈ 41 cm = assise du LC3'});
+box(1.3,6.3,1.65,6.5,.414,.424,M.inox,{label:'Plateau inox'});cyl(1.95,6.57,.07,.414,.474,M.chrome,{r2:.09,label:'Coupe chromée'});box(1.0,6.15,1.22,6.45,.414,.454,M.ecru,{label:'Livres'});
 // meuble TV très bas en béton (h 28 cm) + TV murale basse
 // H9 : meuble TV brut — 3 parpaings couchés + verre, hauteur ≈ 21 cm, câbles cachés.
 {const tvb=new THREE.Group();scene.add(tvb);for(const x of [.70,1.55,2.40])block(tvb,x,.008,-4.27);}
@@ -1932,7 +1932,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H44',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H45',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
