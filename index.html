@@ -955,6 +955,23 @@ C.art2=(()=>{const c=cv(300,400),g=c.getContext('2d');g.fillStyle='#e9e2d3';g.fi
 
 // ---------- H13 : images photo préchargées ----------
 const IMG=window.__IMG||{};
+/* H47 : tapis réel (photo 14/12) — rouge marbré, frise grecque grise, médaillon ovale */
+IMG.rug=(()=>{const W=512,Hh=768,c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+ g.fillStyle='#b0121d';g.fillRect(0,0,W,Hh);
+ for(let i=0;i<2600;i++){g.strokeStyle=r()<.55?'rgba(70,0,8,.35)':'rgba(215,40,50,.30)';g.lineWidth=.6+r()*1.6;g.beginPath();let x=r()*W,y=r()*Hh;g.moveTo(x,y);for(let k=0;k<3;k++){x+=(r()-.5)*28;y+=(r()-.5)*28;g.lineTo(x,y);}g.stroke();}
+ const band=(m,w,col)=>{g.fillStyle=col;g.fillRect(m,m,W-2*m,w);g.fillRect(m,Hh-m-w,W-2*m,w);g.fillRect(m,m,w,Hh-2*m);g.fillRect(W-m-w,m,w,Hh-2*m);};
+ band(10,7,'#111');band(26,34,'#c9c9c9');
+ g.strokeStyle='#8f8f8f';g.lineWidth=2.5;
+ const key=(x,y,hor)=>{g.beginPath();if(hor){g.moveTo(x,y+26);g.lineTo(x,y+8);g.lineTo(x+16,y+8);g.lineTo(x+16,y+20);g.lineTo(x+8,y+20);}else{g.moveTo(x+26,y);g.lineTo(x+8,y);g.lineTo(x+8,y+16);g.lineTo(x+20,y+16);g.lineTo(x+20,y+8);}g.stroke();};
+ for(let x=34;x<W-50;x+=24){key(x,30,1);key(x,Hh-62,1);}for(let y=64;y<Hh-64;y+=24){key(30,y,0);key(W-62,y,0);}
+ band(60,3,'#111');band(66,2,'#f2f2f2');band(71,3,'#111');band(80,2,'#d22');
+ const cx=W/2,cy=Hh/2;
+ const ell=(rx,ry,lw,col)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);g.stroke();};
+ ell(190,250,30,'#cdcdcd');ell(207,267,4,'#111');ell(172,232,3,'#111');ell(166,226,3,'#f3f3f3');ell(158,218,4,'#d0202a');
+ g.fillStyle='#f3f3f3';for(let i=0;i<90;i++){const t=i/90*Math.PI*2;g.beginPath();g.arc(cx+146*Math.cos(t),cy+206*Math.sin(t),2.6,0,7);g.fill();}
+ g.fillStyle='#bcbcbc';for(const [x,y,s2] of [[cx,cy-270,1],[cx,cy+270,1],[cx-200,cy,.7],[cx+200,cy,.7]]){for(let k=-3;k<=3;k++){g.beginPath();g.ellipse(x+k*12*s2,y,7*s2,16*s2,k*.35,0,7);g.fill();}g.fillStyle='#c4131f';g.beginPath();g.arc(x,y,5,0,7);g.fill();g.fillStyle='#bcbcbc';}
+ g.fillStyle='rgba(205,205,205,.85)';for(const sy of [-1,1])for(let k=0;k<5;k++){g.beginPath();g.ellipse(cx+(k-2)*34,cy+sy*330,14,8,(k-2)*.5,0,7);g.fill();}
+ return c;})();
 function PH(name,rx,ry){const t=new THREE.Texture(IMG[name]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.needsUpdate=true;return t;}
 function NRM(name,strength,rx,ry){const img=IMG[name];const w=Math.min(512,img.width),h=Math.round(w*img.height/img.width);const c=cv(w,h),g=c.getContext('2d');g.drawImage(img,0,0,w,h);const d=g.getImageData(0,0,w,h).data;const L=new Float32Array(w*h);for(let i=0;i<w*h;i++)L[i]=(d[4*i]*.3+d[4*i+1]*.59+d[4*i+2]*.11)/255;
  const o=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const l=L[y*w+(x-1+w)%w],r=L[y*w+(x+1)%w],u=L[((y-1+h)%h)*w+x],dn=L[((y+1)%h)*w+x];let nx=(l-r)*strength,ny=(dn-u)*strength,nz=1;const k=1/Math.hypot(nx,ny,nz);const j=4*(y*w+x);o.data[j]=(nx*k*.5+.5)*255;o.data[j+1]=(ny*k*.5+.5)*255;o.data[j+2]=(nz*k*.5+.5)*255;o.data[j+3]=255;}
@@ -1143,9 +1160,11 @@ cyl(6.45,4.25,.04,.9,1.05,M.steel,{label:'Bouilloire inox'});box(5.11,4.68,5.31,
 FIX1();
 // ================= STUDIO (matériel facture) =================
 const END=8.28;
-box(4.4,7.03,6.4,7.83,.71,.75,M.oak,{solid:false,label:'Bureau 200 × 80 cm, plateau teinte noyer (même ton que la cuisine et le claustra) — découpe et renfort sous plateau à prévoir'});
-for(const [x,z] of [[4.47,7.1],[6.33,7.1],[4.47,7.76],[6.33,7.76]])cyl(x,z,.022,0,.71,M.chrome);
-colliders.push([4.4,7.03,6.4,7.83]);
+{const LBD='Bureau assis-debout électrique SONGMICS Balok 160 × 70 cm, noir d’encre (LSD136B01) — hauteur 72 → 120 cm, charge 70 kg — prévoir du mou sur les câbles',NB=std({color:0x161618,roughness:.55,metalness:.15});
+box(4.6,7.13,6.2,7.83,.71,.735,NB,{solid:false,label:LBD});
+for(const x of [4.72,6.08]){box(x-.035,7.42,x+.035,7.48,.05,.71,NB,{label:LBD});box(x-.03,7.16,x+.03,7.80,0,.05,NB,{label:LBD});box(x-.025,7.18,x+.025,7.78,.68,.71,NB);}
+box(4.72,7.43,6.08,7.47,.66,.70,NB);box(5.85,7.13,6.0,7.15,.69,.705,M.black,{label:'Boîtier de commande (hauteur, 3 mémoires)'});
+colliders.push([4.6,7.13,6.2,7.83]);}
 // rack sur roulettes sous le bureau (Furman + Neve)
 box(4.5,7.25,5.0,7.8,.06,.66,M.black,{label:'Rack 19" — Furman M-10x E + Neve 1073SPX (ton matériel)'});
 box(4.52,7.24,4.98,7.25,.55,.6,M.navy,{label:'Neve 1073SPX (ton matériel)'});box(4.52,7.24,4.98,7.25,.47,.52,M.black,{label:'Furman M-10x E (ton matériel)'});
@@ -1176,7 +1195,7 @@ box(4.95,7.35,5.04,7.48,.75,.77,M.orange,{label:'LaCie Rugged Mini 4 To (ton mat
  const LA='Câble Thunderbolt prêt pour le PC portable — l’Apollo (Thunderbolt) ne passe pas par un switch USB : on bascule ce seul câble (PC portable Thunderbolt obligatoire)';
  box(6.0,7.4,6.03,7.62,.75,.755,M.black,{label:LA});
  box(4.62,7.55,4.66,7.82,.68,.71,std({color:0x222222,roughness:.8}),{label:'Attaches velcro + clips adhésifs : chaque câble suit le même chemin'});}
-box(4.48,7.3,4.66,7.42,.75,.76,M.inox,{label:'Plateau inox (style Aleyè)'});cyl(4.53,7.36,.03,.76,.86,M.steel);
+box(4.66,7.3,4.84,7.42,.735,.745,M.inox,{label:'Plateau inox (style Aleyè)'});cyl(4.71,7.36,.03,.76,.86,M.steel);
 // Supports en parpaings : étude d'encombrement, stabilité à valider avant fabrication.
 // Deux blocs par rang = emprise 50 × 40, plutôt qu'une colonne profonde de seulement 20 cm.
 const standGroups=[], speakerGroups=[];let standRows=5;
@@ -1232,7 +1251,7 @@ cyl(6.2,7.38,.025,1.38,1.6,M.chrome,{label:'Telefunken TF47 (ton matériel) sur 
 {const p=new THREE.Mesh(new THREE.TorusGeometry(.075,.008,8,24),M.black);p.position.set(6.18,1.48,-7.2);scene.add(p);const pf=new THREE.Mesh(new THREE.CircleGeometry(.075,24),std({color:0x111111,transparent:true,opacity:.55,side:THREE.DoubleSide}));pf.position.copy(p.position);scene.add(pf);pf.userData.label='Gravity MA POP 1 anti-pop (ton matériel)';labelled.push(pf);}
 colliders.push([6.6,7.1,6.9,7.4]);
 // casques DT-770 sur crochets
-for(const x of [4.42,6.38]){const h=new THREE.Mesh(new THREE.TorusGeometry(.08,.012,8,20,Math.PI),M.black);h.position.set(x,.62,-7.1);h.rotation.y=Math.PI/2;scene.add(h);h.userData.label='beyerdynamic DT-770 Pro 250 Ω (ton matériel)';labelled.push(h);for(const dz of [-.08,.08])disc(x,.56,7.1+dz,.045,.03,M.black);}
+for(const x of [4.62,6.18]){const h=new THREE.Mesh(new THREE.TorusGeometry(.08,.012,8,20,Math.PI),M.black);h.position.set(x,.62,-7.18);h.rotation.y=Math.PI/2;scene.add(h);h.userData.label='beyerdynamic DT-770 Pro 250 Ω (ton matériel)';labelled.push(h);for(const dz of [-.08,.08])disc(x,.56,7.1+dz,.045,.03,M.black);}
 // fauteuil
 cyl(5.4,6.78,.3,.04,.06,M.black);cyl(5.4,6.78,.03,.06,.42,M.chrome);box(5.15,6.6,5.65,7.0,.42,.5,M.black,{label:'Fauteuil ergonomique noir — rapproché du bureau'});box(5.15,6.52,5.65,6.6,.5,1.05,M.black);colliders.push([5.12,6.5,5.68,7.03]);
 // H10 : assise invité face au micro
@@ -1266,12 +1285,10 @@ const galCol=[3.42,GAL0,3.52,GAL1];let galOpen=true,galT=1;
 function setGal(o){if(!o&&player.x>3.42-R-.05&&player.x<3.52+R+.05&&player.z>GAL0-.1&&player.z<GAL1+.1)return;galOpen=o;const i=colliders.indexOf(galCol);if(o&&i>=0)colliders.splice(i,1);if(!o&&i<0)colliders.push(galCol);const b=document.getElementById('bDoor');if(b)b.textContent=o?'Fermer le salon':'Ouvrir le salon';}
 FIX1();
 // assise basse : canapé bas cuir noir (assise ≈ 32 cm), sans pieds
-floor(.35,4.65,2.65,7.6,M.rug,.006,99);
-colliders.push([.3,7.17,2.7,8.18]);
+/* H47 : tapis déplacé (bloc FIX) */
+colliders.push([.3,7.245,2.7,8.255]);
 // table basse : 2 blocs béton + plateau verre (h 28 cm)
-for(const x of [1.0,1.9])for(const [y0,y1] of [[.006,.204],[.206,.404]])box(x,6.15,x+.2,6.65,y0,y1,M.concrete,{solid:true,label:'Table basse — 2 piles de 2 parpaings 50 × 20 × 20 couchés + plateau verre trempé fumé 120 × 70 (Castorama) — h ≈ 41 cm = assise du LC3'});
-box(.95,6.05,2.15,6.75,.404,.414,M.glassTable,{label:'Table basse — 2 piles de 2 parpaings 50 × 20 × 20 couchés + plateau verre trempé fumé 120 × 70 (Castorama) — h ≈ 41 cm = assise du LC3'});
-box(1.3,6.3,1.65,6.5,.414,.424,M.inox,{label:'Plateau inox'});cyl(1.95,6.57,.07,.414,.474,M.chrome,{r2:.09,label:'Coupe chromée'});box(1.0,6.15,1.22,6.45,.414,.454,M.ecru,{label:'Livres'});
+/* H47 : table basse parpaings remplacée (bloc FIX) */
 // meuble TV très bas en béton (h 28 cm) + TV murale basse
 // H9 : meuble TV brut — 3 parpaings couchés + verre, hauteur ≈ 21 cm, câbles cachés.
 {const tvb=new THREE.Group();scene.add(tvb);for(const x of [.70,1.55,2.40])block(tvb,x,.008,-4.27);}
@@ -1280,8 +1297,7 @@ for(const x of [.62,.78,1.47,1.63,2.32,2.48])cyl(x,4.27,.018,.204,.209,M.black);
 box(.40,4.12,2.70,4.47,.209,.221,M.glassTable,{label:'Meuble TV : 3 parpaings 50 × 20 × 20 couchés + verre 230 × 35 cm (h ≈ 22 cm), posé PAR-DESSUS la base plate du pied TV — PS5, HomePod, Apple TV, bougie'});
 box(1.41,4.22,1.69,4.32,.03,.08,M.black,{label:'Multiprise + boîtier à câbles cachés dans l’alvéole du parpaing central'});
 box(.64,4.0,2.46,4.012,1.58,2.31,M.black,{label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});{const mi=makeMirror(1.8,.71,{hi:900,label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});mi.rotation.y=Math.PI;mi.position.set(1.55,1.945,-4.014);scene.add(mi);}
-// assises au sol : poufs
-cyl(1.05,5.55,.25,0,.3,M.carmine,{solid:true,label:'Pouf velours carmin — face au canapé, symétrique du pouf cuir'});cyl(2.05,5.55,.25,0,.3,M.leather,{solid:true,label:'Pouf cuir noir — face au canapé, symétrique du pouf carmin'});
+// H46 : poufs retirés (2e canapé LC3 2 places sous la fenêtre)
 // art posé bas, lampadaire, rideaux, plante
 box(.9,8.25,2.2,8.28,.8,1.7,M.black);plane(1.26,.86,M.art,[1.55,1.25,8.245],0,{label:'Grand visuel abstrait carmin, accroché bas'});
 
@@ -1346,7 +1362,7 @@ for(let i=0;i<5;i++)cyl(.22+i*.05,8.38,.035,.82,1.10,std({color:[0x3b1d12,0x2f4a
 for(let i=0;i<4;i++)cyl(.60+i*.07,8.30,.03,.82,.92,std({color:0xffffff,transparent:true,opacity:.35,roughness:.05}),{label:'Verres'});
 colliders.push([X0,Z0,X1,Z1]);
 // plante haute déplacée devant la fenêtre, côté canapé
-sphere(.22,.75,7.35,.20,M.plant,{sy:1.3});cyl(.22,7.35,.15,0,.40,M.steel,{solid:true,label:'Plante haute en pot acier — devant la fenêtre'});sphere(.18,1.05,7.31,.14,M.plant);
+/* H46 : plante haute retirée — place prise par le canapé 2 places */
 // table inox 100 x 60 x 85 = îlot entre cuisine et studio
 LD='Table inox Casselin 100 × 60 × 85 (lot Leboncoin) — îlot entre cuisine et studio : plan de travail + étagère basse (casseroles, robot) — 88 cm jusqu’aux plaques, 71 cm devant le frigo, 12 cm derrière la chaise du studio';
 {const a=5.10,b=6.10,c=5.80,d=6.40;box(a,c,b,d,.82,.85,INX,{label:LD});box(a+.02,c+.02,b-.02,d-.02,.77,.82,INX,{label:LD});
@@ -1424,21 +1440,21 @@ for(const x of [8.40,9.38,10.33])box(x-.02,9.03,x+.02,9.09,0,1.9,M.railing);box(
 FIX1();
 
 // H24 : desserte-bar chromée (type Atmosphera Hornell 92 × 40 × 71) logée dans la niche sud du salon, à la place du rangement bas béton
-{const LD='Petit bar d’alcôve 70 × 30 × 71 (desserte compacte chromée ou fait maison) — rentre dans l’alcôve côté canapé (79 cm) : carafes + verres dessus, bouteilles dessous';
- const x0=2.79,x1=3.09,z0=4.165,z1=4.825;
- for(const [x,z] of [[x0+.015,z0+.015],[x1-.015,z0+.015],[x0+.015,z1-.015],[x1-.015,z1-.015]]){cyl(x,z,.009,.05,.71,M.chrome,{label:LD});cyl(x,z,.028,.0,.05,M.black);}
- for(const y of [.2,.66]){box(x0,z0,x1,z1,y,y+.012,M.glassTable,{label:LD});for(const z of [z0+.006,z1-.006])box(x0,z-.004,x1,z+.004,y+.012,y+.04,M.chrome);for(const x of [x0+.006,x1-.006])box(x-.004,z0,x+.004,z1,y+.012,y+.04,M.chrome);}
- for(const [z,zz] of [[z0-.04,z0],[z1+.04,z1]]){box(x0+.04,z-.007,x1-.04,z+.007,.69,.704,M.chrome,{label:LD});for(const x of [x0+.04,x1-.04])box(x-.006,Math.min(z,zz),x+.006,Math.max(z,zz),.69,.702,M.chrome);}
+{const LD='Desserte IKEA NISSAFORS noire 50,5 × 30 × 83 (203.997.77, achetée 17,99 €) — dans l’alcôve côté canapé : carafes + verres dessus, bouteilles dessous';
+ const x0=2.79,x1=3.09,z0=4.235,z1=4.74,NB=std({color:0x1c1c1e,roughness:.45,metalness:.3});
+ for(const [x,z] of [[x0+.012,z0+.012],[x1-.012,z0+.012],[x0+.012,z1-.012],[x1-.012,z1-.012]]){box(x-.01,z-.01,x+.01,z+.01,.05,.83,NB,{label:LD});cyl(x,z,.022,0,.05,M.black);}
+ for(const y of [.14,.42,.70]){box(x0,z0,x1,z1,y,y+.008,NB,{label:LD});for(const z of [z0+.004,z1-.004])box(x0,z-.004,x1,z+.004,y+.008,y+.05,NB);for(const x of [x0+.004,x1-.004])box(x-.004,z0,x+.004,z1,y+.008,y+.05,NB);}
+ for(const z of [z0-.03,z1+.03])box(x0+.03,z-.007,x1-.03,z+.007,.815,.83,NB,{label:LD});
  colliders.push([x0-.01,z0-.05,x1+.01,z1+.05]);
  const crystal=lin(new THREE.MeshPhysicalMaterial({color:0xf4f8fa,roughness:.02,metalness:.1,transparent:true,opacity:.28,depthWrite:false,clearcoat:1,side:THREE.DoubleSide}));
  const liq=(hex)=>lin(new THREE.MeshPhysicalMaterial({color:hex,roughness:.1,transparent:true,opacity:.82,depthWrite:false}));
  const lathe=(pts,seg,mat,x,y,z,lbl)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat);m.position.set(x,y,-z);m.renderOrder=3;scene.add(m);if(lbl){m.userData.label=lbl;labelled.push(m);}return m;};
  const DEC=[[0,0],[.048,0],[.052,.01],[.052,.15],[.045,.17],[.016,.19],[.014,.215],[.019,.222],[.016,.226]];
- for(const [z,hex,nm] of [[4.24,0xb8661a,'whisky'],[4.42,0x6e2a0c,'cognac']]){const L='Carafe en cristal taillé — '+nm+' (style ancien bar)';
-  lathe(DEC,8,crystal,2.89,.672,z,L);lathe([[0,0],[.045,0],[.047,.01],[.047,.11],[0,.11]],8,liq(hex),2.89,.676,z,L);
-  lathe([[0,0],[.012,0],[.026,.03],[.02,.055],[0,.065]],8,crystal,2.89,.672+.222,z,L);}
- box(2.75,4.55,3.03,4.85,.672,.68,M.inox,{label:'Petit plateau inox + 4 verres à whisky en cristal'});
- for(const [x,z] of [[2.82,4.62],[2.96,4.62],[2.82,4.78],[2.96,4.78]])lathe([[0,0],[.034,0],[.036,.004],[.036,.085],[.034,.085],[.03,.008],[0,.008]],10,crystal,x,.68,z,'Verre à whisky en cristal');}
+ for(const [z,hex,nm] of [[4.32,0xb8661a,'whisky'],[4.48,0x6e2a0c,'cognac']]){const L='Carafe en cristal taillé — '+nm+' (style ancien bar)';
+  lathe(DEC,8,crystal,2.89,.712,z,L);lathe([[0,0],[.045,0],[.047,.01],[.047,.11],[0,.11]],8,liq(hex),2.89,.716,z,L);
+  lathe([[0,0],[.012,0],[.026,.03],[.02,.055],[0,.065]],8,crystal,2.89,.712+.222,z,L);}
+ box(2.81,4.55,3.07,4.73,.712,.72,M.inox,{label:'Petit plateau inox + 4 verres à whisky en cristal'});
+ for(const [x,z] of [[2.87,4.60],[2.99,4.60],[2.87,4.69],[2.99,4.69]])lathe([[0,0],[.034,0],[.036,.004],[.036,.085],[.034,.085],[.03,.008],[0,.008]],10,crystal,x,.72,z,'Verre à whisky en cristal');}
 // PS5 posée à plat sur le meuble TV
 // H28 : détecteurs de présence (6) — allument la pièce en entrant si elle est éteinte, l'éteignent après quelques minutes sans présence
 {const FP='Détecteur de présence Aqara FP300 (radar mmWave + infrarouge, sur piles, Matter/Thread → Maison) — détecte aussi quand on ne bouge pas · ≈ 45–50 €';
@@ -1814,18 +1830,35 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   const m=new THREE.Mesh(g,mat);m.position.set((x0+x1)/2,(y0+y1)/2,-(z0+z1)/2);if(o.rx)m.rotation.x=o.rx;if(o.ry)m.rotation.y=o.ry;m.castShadow=m.receiveShadow=true;scene.add(m);
   if(o.tile)wuv(m,o.tile);if(o.label){m.userData.label=o.label;labelled.push(m);}return m;}
  // ---- canapé bas : socle en retrait, cadre, coussins d'assise et de dossier bombés, accoudoirs
- const LB='Canapé 3 places style LC3 : cuir noir + cadre tube chromé — 180 × 70 × 70 cm (annonce Leboncoin)';
- {const x0=.83,x1=2.63,z0=7.48,z1=8.18;
+ const LB='Canapé 3 places LC3 : cuir noir + cadre tube chromé — 180 × 70 × 70 cm — dos contre le mur (comme sur la photo du 14/12)';
+ {const x0=.83,x1=2.63,z0=7.555,z1=8.255;
  for(const x of [x0,x1])for(const z of [z0,z1])cyl(x,z,.011,0,.60,M.chrome,{label:LB});
  for(const y of [.22,.58]){if(y<.3)box(x0,z0-.012,x1,z0+.012,y,y+.024,M.chrome,{label:LB});box(x0,z1-.012,x1,z1+.012,y,y+.024,M.chrome);for(const x of [x0,x1])box(x-.012,z0,x+.012,z1,y,y+.024,M.chrome,{label:LB});}
  box(x0,z0-.012,x1,z0+.012,.02,.044,M.chrome);
  soft(x0+.02,z0+.02,x1-.02,z1-.02,.06,.38,M.leather,.02,0,{tile:.45,label:LB});
  for(const [a,b] of [[x0+.02,x0+.21],[x1-.21,x1-.02]])soft(a,z0+.02,b,z1-.02,.24,.70,M.leather,.03,.01,{tile:.45,label:LB});
  const w=(x1-x0-.42)/3;for(let k=0;k<3;k++){const a=x0+.21+k*w,b=a+w;soft(a+.005,z0+.03,b-.005,z1-.19,.38,.46,M.leather,.03,.01,{tile:.45,label:LB,belly:.03});soft(a+.005,z1-.19,b-.005,z1-.02,.38,.70,M.leather,.03,.01,{tile:.45,label:LB,belly:.04});}}
+ FIX0();{const LB2='Canapé 2 places style LC3 (même modèle) : cuir noir + cadre tube chromé — 130 × 70 × 70 cm — sous la fenêtre du salon, dos à la fenêtre, 3 cm du radiateur';
+ const x0=.22,x1=.92,z0=6.25,z1=7.55;
+ for(const x of [x0,x1])for(const z of [z0,z1])cyl(x,z,.011,0,.60,M.chrome,{label:LB2});
+ for(const y of [.22,.58]){if(y<.3)box(x1-.012,z0,x1+.012,z1,y,y+.024,M.chrome,{label:LB2});box(x0-.012,z0,x0+.012,z1,y,y+.024,M.chrome);for(const z of [z0,z1])box(x0,z-.012,x1,z+.012,y,y+.024,M.chrome,{label:LB2});}
+ box(x1-.012,z0,x1+.012,z1,.02,.044,M.chrome);
+ soft(x0+.02,z0+.02,x1-.02,z1-.02,.06,.38,M.leather,.02,0,{tile:.45,label:LB2});
+ for(const [a,b] of [[z0+.02,z0+.21],[z1-.21,z1-.02]])soft(x0+.02,a,x1-.02,b,.24,.70,M.leather,.03,.01,{tile:.45,label:LB2});
+ const w=(z1-z0-.42)/2;for(let k=0;k<2;k++){const a=z0+.21+k*w,b=a+w;soft(x0+.19,a+.005,x1-.03,b-.005,.38,.46,M.leather,.03,.01,{tile:.45,label:LB2});soft(x0+.02,a+.005,x0+.19,b-.005,.38,.70,M.leather,.03,.01,{tile:.45,label:LB2});}
+ colliders.push([x0,z0,x1,z1]);}FIX1();
+ FIX0();{floor(.515,5.41,2.515,8.41,M.rug,.006,99);
+ {const m=new THREE.Mesh(new THREE.PlaneGeometry(.01,.01),M.rug);m.visible=false;}
+ const LT='Table basse métal noir + 2 plateaux verre fumé ≈ 110 × 55 × 45 cm (dimensions estimées sur photo — à mesurer)',NB=std({color:0x1a1a1c,roughness:.45,metalness:.35});
+ const x0=1.15,x1=2.25,z0=6.62,z1=7.17,t=.022;
+ for(const x of [x0,x1-t])for(const z of [z0,z1-t])box(x,z,x+t,z+t,0,.45,NB,{label:LT});
+ for(const y of [.10,.43]){for(const z of [z0,z1-t])box(x0,z,x1,z+t,y,y+t,NB,{label:LT});for(const x of [x0,x1-t])box(x,z0,x+t,z1,y,y+t,NB,{label:LT});box(x0+.01,z0+.01,x1-.01,z1-.01,y+t,y+t+.008,M.glassTable,{label:LT});}
+ box(1.40,6.80,1.80,7.05,.461,.466,M.ecru,{label:'Journal'});box(1.55,6.70,1.85,6.95,.131,.141,M.carmine,{label:'Magazines'});
+ colliders.push([x0,z0,x1,z1]);}FIX1();
  /* H43 : plante déplacée près de la fenêtre */
- soft(1.12,7.86,1.50,7.98,.46,.80,M.carmine,.07,.0,{tile:.5,rx:-.3,ry:.25,belly:.35,label:'Coussin velours carmin'});
- soft(1.98,7.86,2.36,7.98,.46,.80,M.ecru,.07,.0,{tile:.5,rx:-.3,ry:-.2,belly:.35});
- soft(1.10,7.52,1.70,7.86,.46,.48,M.linen,.012,.004,{tile:.5,label:'Plaid lin'});
+ soft(1.12,7.935,1.50,8.055,.46,.80,M.carmine,.07,.0,{tile:.5,rx:-.3,ry:.25,belly:.35,label:'Coussin velours carmin'});
+ soft(1.98,7.935,2.36,8.055,.46,.80,M.ecru,.07,.0,{tile:.5,rx:-.3,ry:-.2,belly:.35});
+ soft(1.10,7.595,1.70,7.935,.46,.48,M.linen,.012,.004,{tile:.5,label:'Plaid lin'});
  // ---- WC à poser : dos au mur, assis on regarde l'intérieur de la pièce
  const porc=std({color:0xf7f7f5,roughness:.12,metalness:0,side:THREE.DoubleSide});
  const LW='WC à poser avec réservoir — dos au mur, orienté vers la pièce';
@@ -1932,7 +1965,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H45',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H48',nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
