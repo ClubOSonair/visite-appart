@@ -58,7 +58,7 @@ body.touch #label{bottom:auto;top:58%;font-size:13px}
 <div id="app"></div>
 <div id="ui"><span class="t"><span class="title-wide">ROUGE CARMIN · appartement 54 m² + terrasse 14 m²</span><span class="title-small">ROUGE CARMIN · visite 3D</span></span>
 <label class="mobile-room">Aller à <select id="roomSelect" aria-label="Aller dans une pièce"><option value="entree">Entrée</option><option value="chambre">Chambre</option><option value="bain">Salle de bain</option><option value="main">Cuisine</option><option value="studio">Studio</option><option value="salon">Salon</option><option value="terrasse">Terrasse</option></select></label><button data-go="entree">Entrée</button><button data-go="chambre">Chambre</button><button data-go="bain">Salle de bain</button><button data-go="main">Cuisine</button><button data-go="studio">Studio</button><button data-go="salon">Salon</button><button data-go="terrasse">Terrasse</button>
-<button id="bCurtains">Fermer les rideaux</button><select id="lightColor" aria-label="Scène lumineuse"><option value="jour">Scène : jour</option><option value="soiree">Soirée</option><option value="session">Session studio</option><option value="cinema">Cinéma</option><option value="nuit">Nuit (WC)</option><option value="bleu">Bleu</option><option value="rouge">Rouge</option><option value="vert">Vert</option></select><select id="tvMeuble" aria-label="Meuble TV du salon"><option value="metal">Meuble TV : métal + verre</option><option value="lemlit">Meuble TV : LEMLIT noyer</option></select><button id="bCounter">Masquer le comptoir</button><button id="bDoor">Fermer le salon</button><button id="bMode">☾ Soir</button><button id="bView">⬒ Vue du dessus</button></div>
+<button id="bCurtains">Fermer les rideaux</button><select id="lightColor" aria-label="Scène lumineuse"><option value="jour">Scène : jour</option><option value="soiree">Soirée</option><option value="session">Session studio</option><option value="cinema">Cinéma</option><option value="nuit">Nuit (WC)</option><option value="bleu">Bleu</option><option value="rouge">Rouge</option><option value="vert">Vert</option></select><select id="tvMeuble" aria-label="Meuble TV du salon"><option value="lemlit">Meuble TV : LEMLIT noyer (choisi)</option><option value="metal">Meuble TV : métal + verre</option></select><button id="bCounter">Masquer le comptoir</button><button id="bDoor">Fermer le salon</button><button id="bMode">☾ Soir</button><button id="bView">⬒ Vue du dessus</button></div>
 <details class="note"><summary>H14 · Immersion</summary><p>E : ambiance suivante (Jour, Soirée, Session studio, Cinéma, Nuit, Rouge, Bleu, Vert). Viser une porte (entrée, chambre, salle de bain, salon) ou un rideau + F : ouvrir / fermer. Miroirs réels sur la porte d’entrée et au-dessus de la commode. LED cocon derrière le lit. Terrasse : table 4 personnes DIY + cendrier sur pied, passage libre vers le banc. iPad : joystick, glisser pour regarder, bouton Ouvrir / fermer, bouton Ambiance.</p><p>Géométrie estimée. Comptoir 70 × 45 cm à tester au sol. Panneau LED existant : dimensions et compatibilité à confirmer.</p><label>Supports d’enceintes : <select id="standRows"><option value="3">3 rangs</option><option value="4">4 rangs</option><option value="5" selected>5 rangs</option></select></label><p id="standRead"></p><p>Deux blocs par rang pour une base de 50 × 40 cm. Hauteur d’oreilles, poids et assemblage à vérifier. Ceci est une étude de volume.</p><p>4 panneaux muraux + 2 au plafond. Absorption acoustique, sans promesse d’isolation des voisins.</p></details>
 <div id="help"><b>Clique pour entrer dans l'appartement</b><br><br>Déplacement : <b>Z Q S D</b> (ou W A S D / flèches) · <b>Maj</b> pour aller plus vite<br>Souris : regarder · <b>Échap</b> : libérer la souris<br>Vise une porte ou un rideau + <b>F</b> (ou clic) : ouvrir / fermer · <b>E</b> : ambiance suivante · <b>V</b> : vue du dessus<br>Vise un objet pour voir ce que c'est. Le mini-plan permet aussi de changer de pièce.</div>
 <div id="cross"></div><div id="label"></div><div id="room"></div><canvas id="mini" width="440" height="372" role="img" aria-label="Plan de repérage : chambre à gauche, salle de bain à droite, salon derrière le galandage. Cliquer une pièce pour y aller ; les boutons de pièces offrent la même navigation au clavier."></canvas>
@@ -1345,23 +1345,30 @@ const CAP=(fn)=>{const n=scene.children.length;fn();const g=new THREE.Group();sc
   cyl(2.28,5.42,.071,.411,.579,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) sur le meuble TV'});cyl(2.28,5.42,.05,.579,.581,M.light);
   cyl(.90,5.45,.04,.411,.49,M.ecru,{label:'Bougie'});});
  // ---- variante B : LEMLIT ovale noyer 175 × 40 × 55, 2 portes à rideau, tiroir, niches
- const TVB=CAP(()=>{const LM='Meuble TV variante B — LEMLIT ovale 175 × 40 × 55 cm, noyer, 2 portes à rideau + tiroir + niches (BUT, vendeur partenaire, livraison)',WN=std({color:0x5c3a22,roughness:.55}),WD=std({color:0x4a2e1a,roughness:.6}),r=.20,cz=5.40;
-  box(x0+r,z0,x1-r,z1,.03,.55,WN,{label:LM});for(const x of [x0+r,x1-r])cyl(x,cz,r,.03,.55,WN,{label:LM,seg:28});
-  box(x0+r,z0+.03,x1-r,z1-.03,0,.03,M.black);for(const x of [x0+r,x1-r])cyl(x,cz,r-.03,0,.03,M.black);
-  // portes à rideau (lattes verticales) sur l'avant
-  for(const [a,b] of [[.93,1.48],[1.72,2.27]])for(let x=a;x<b-.005;x+=.022)box(x,z1,x+.016,z1+.008,.06,.52,WD,{label:LM+' — porte à rideau (cache box, câbles, PS5)'});
-  // niche centrale + tiroir
-  box(1.48,z1-.30,1.72,z1+.001,.06,.30,M.black,{label:LM+' — niche'});box(1.49,z1,1.71,z1+.012,.33,.50,WD,{label:LM+' — tiroir'});box(1.57,z1+.012,1.63,z1+.024,.41,.42,M.chrome);
-  box(1.53,5.36,1.65,5.48,.06,.09,M.black,{label:'Apple TV 4K dans la niche'});
-  for(const x of [x0+r-.05,x1-r+.05])box(x-.16,cz-.10,x+.16,cz+.10,.06,.065,WD);
-  cyl(2.30,5.42,.071,.55,.718,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) sur le meuble TV'});cyl(2.30,5.42,.05,.718,.72,M.light);
-  cyl(.90,5.45,.04,.55,.63,M.ecru,{label:'Bougie'});});
+ const TVB=CAP(()=>{const LM='Meuble TV LEMLIT (BUT) — ovale 175 × 40 × 55 cm, MDF finition noyer : 2 portes à rideau aux extrémités (box, PS5, câbles cachés), tiroir + niche ouverte au centre, passe-câbles, pieds fixes — charge max 50 kg',
+  WN=std({map:PH('walnut',1/.6,1/.6),normalMap:NRM('walnut',2,1/.6,1/.6),normalScale:new THREE.Vector2(.2,.2),color:0xffffff,emissive:0x2a1608,emissiveIntensity:.35,roughness:.5}),
+  WD=std({map:PH('walnut',1/.4,1/.4),color:0xe8d0b8,emissive:0x1e1006,emissiveIntensity:.3,roughness:.55}),IN=std({color:0x2a1c12,roughness:.8}),r=.20,cz=5.40,yb=.05,yt=.55;
+  // corps ovale : partie droite + 2 demi-cylindres
+  box(x0+r,z0,x1-r,z1,yb,yt-.02,WN,{label:LM});for(const x of [x0+r,x1-r])cyl(x,cz,r,yb,yt-.02,WN,{label:LM,seg:40});
+  // plateau légèrement débordant, même forme
+  box(x0+r,z0-.005,x1-r,z1+.005,yt-.02,yt,WN,{label:LM});for(const x of [x0+r,x1-r])cyl(x,cz,r+.005,yt-.02,yt,WN,{label:LM,seg:40});
+  // pieds fixes
+  for(const x of [x0+.12,x1-.12,1.30,1.90])for(const z of [z0+.07,z1-.07])cyl(x,z,.022,0,yb,M.black);
+  // portes à rideau (lattes verticales) : gauche 0,93→1,42, droite 1,78→2,27
+  for(const [a,b] of [[.93,1.42],[1.78,2.27]]){box(a,z1-.004,b,z1+.001,yb+.03,yt-.05,IN);for(let x=a;x<b-.004;x+=.0175)box(x,z1,x+.014,z1+.009,yb+.03,yt-.05,WD,{label:LM+' — porte à rideau (coulisse sur le côté)'});}
+  // centre : tiroir en haut, niche ouverte en bas
+  box(1.43,z1-.002,1.77,z1+.010,.36,yt-.05,WN,{label:LM+' — tiroir'});box(1.565,z1+.010,1.635,z1+.02,.425,.435,M.black);
+  box(1.43,z1-.34,1.77,z1+.001,yb+.03,.34,IN,{label:LM+' — niche ouverte (passe-câbles)'});
+  box(1.54,5.36,1.66,5.48,yb+.03,yb+.06,M.black,{label:'Apple TV 4K dans la niche'});
+  // objets dessus
+  cyl(2.30,5.42,.071,yt,yt+.168,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) sur le meuble TV'});cyl(2.30,5.42,.05,yt+.168,yt+.17,M.light);
+  cyl(.90,5.45,.04,yt,yt+.08,M.ecru,{label:'Bougie'});});
  // ---- TV 55" (monte avec le meuble choisi)
  const TVS=CAP(()=>{box(.977,5.30,2.207,5.385,.485,1.195,M.tv,{label:LT});box(.987,5.385,2.197,5.386,.495,1.185,M.screen,{label:LT});
   for(const x of [1.10,2.08])box(x-.09,5.27,x+.09,5.45,.411,.485,M.black,{label:LT});});
  const showG=(g,on)=>{g.visible=on;g.traverse(o=>{if(o.isMesh){o.layers.set(on?0:5);}});};
  window.__setTV=(v)=>{const b=v==='lemlit';showG(TVA,!b);showG(TVB,b);TVS.position.y=b?.145:0;if(renderer.shadowMap)renderer.shadowMap.needsUpdate=true;const sel=document.getElementById('tvMeuble');if(sel&&sel.value!==v)sel.value=v;};
- window.__setTV('metal');
+ window.__setTV('lemlit');
  {const sel=document.getElementById('tvMeuble');if(sel)sel.addEventListener('change',e=>{window.__setTV(e.target.value);e.target.blur();});}
  colliders.push([x0,z0,x1,z1]);}FIX1();
 /* H49 : lampadaire SKAFTET retiré (NISSAFORS à la place) */
@@ -1985,7 +1992,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H51',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H52',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
