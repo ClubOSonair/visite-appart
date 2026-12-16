@@ -1342,8 +1342,7 @@ const CAP=(fn)=>{const n=scene.children.length;fn();const g=new THREE.Group();sc
   for(const y of [.06,.383]){for(const z of [z0,z1-t])box(a0,z,a1,z+t,y,y+t,NB,{label:LM});for(const x of [a0,a1-t])box(x,z0,x+t,z1,y,y+t,NB,{label:LM});box(a0+.01,z0+.01,a1-.01,z1-.01,y+t,y+t+.006,SG,{label:LM});}
   box(1.00,5.25,1.39,5.51,.088,.183,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 à plat sur l’étagère basse du meuble TV'});box(1.00,5.33,1.39,5.43,.093,.178,M.black);
   box(1.70,5.30,1.80,5.40,.088,.118,M.black,{label:'Apple TV 4K — concentrateur Maison (Thread / Matter)'});
-  cyl(2.28,5.42,.071,.411,.579,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) sur le meuble TV'});cyl(2.28,5.42,.05,.579,.581,M.light);
-  cyl(.90,5.45,.04,.411,.49,M.ecru,{label:'Bougie'});});
+  for(const [x,c] of [[.88,'gauche'],[2.32,'droit']]){cyl(x,5.40,.071,.411,.579,std({color:0x2c2f36,roughness:.85}),{label:'HomePod 2e gén. — canal '+c+' de la paire stéréo (Dolby Atmos via Apple TV 4K + eARC)'});cyl(x,5.40,.05,.579,.581,M.light);}});
  // ---- variante B : LEMLIT ovale noyer 175 × 40 × 55, 2 portes à rideau, tiroir, niches
  const TVB=CAP(()=>{const LM='Meuble TV LEMLIT (BUT) — ovale 175 × 40 × 55 cm, MDF finition noyer : 2 portes à rideau aux extrémités (box, PS5, câbles cachés), tiroir + niche ouverte au centre, passe-câbles, pieds fixes — charge max 50 kg',
   WN=std({map:PH('walnut',1/.6,1/.6),normalMap:NRM('walnut',2,1/.6,1/.6),normalScale:new THREE.Vector2(.2,.2),color:0xffffff,emissive:0x2a1608,emissiveIntensity:.35,roughness:.5}),
@@ -1361,8 +1360,7 @@ const CAP=(fn)=>{const n=scene.children.length;fn();const g=new THREE.Group();sc
   box(1.43,z1-.34,1.77,z1+.001,yb+.03,.34,IN,{label:LM+' — niche ouverte (passe-câbles)'});
   box(1.54,5.36,1.66,5.48,yb+.03,yb+.06,M.black,{label:'Apple TV 4K dans la niche'});
   // objets dessus
-  cyl(2.30,5.42,.071,yt,yt+.168,std({color:0x2c2f36,roughness:.85}),{label:'HomePod (2e génération) sur le meuble TV'});cyl(2.30,5.42,.05,yt+.168,yt+.17,M.light);
-  cyl(.90,5.45,.04,yt,yt+.08,M.ecru,{label:'Bougie'});});
+  for(const [x,c] of [[.86,'gauche'],[2.34,'droit']]){cyl(x,5.40,.071,yt,yt+.168,std({color:0x2c2f36,roughness:.85}),{label:'HomePod 2e gén. — canal '+c+' de la paire stéréo (Dolby Atmos via Apple TV 4K + eARC)'});cyl(x,5.40,.05,yt+.168,yt+.17,M.light);}});
  // ---- TV 55" (monte avec le meuble choisi)
  const TVS=CAP(()=>{box(.977,5.30,2.207,5.385,.485,1.195,M.tv,{label:LT});box(.987,5.385,2.197,5.386,.495,1.185,M.screen,{label:LT});
   for(const x of [1.10,2.08])box(x-.09,5.27,x+.09,5.45,.411,.485,M.black,{label:LT});});
@@ -1992,7 +1990,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H52',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H53',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
