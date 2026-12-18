@@ -1262,18 +1262,26 @@ FIX0();
 // H35 : les 2 alcôves de part et d'autre du passage (comme avant) — profondeur 28 cm, largeurs à mesurer
 box(3.03,5.93,3.42,GAL0,0,H,M.wall,{solid:true});box(3.03,GAL1,3.42,7.86,0,H,M.wall,{solid:true});
 for(const [a,b,nm] of [[5.16,5.93,'côté télé : 77 × 33 cm, toute hauteur'],[7.86,8.65,'côté canapé : 79 × 33 cm, toute hauteur']]){
- for(const y of [.9,1.3,1.7,2.1]){box(3.09,a+.01,3.42,b-.01,y,y+.03,M.wood,{label:'Alcôve '+nm+' — étagères bois sur équerres noires (existantes)'});for(const z of [a+.12,b-.12])box(3.38,z-.012,3.42,z+.012,y-.12,y,M.black);}
+ for(const y of (a<6?[1.3,1.7,2.1]:[.9,1.3,1.7,2.1])){box(3.09,a+.01,3.42,b-.01,y,y+.03,M.wood,{label:'Alcôve '+nm+' — étagères bois sur équerres noires (existantes)'});for(const z of [a+.12,b-.12])box(3.38,z-.012,3.42,z+.012,y-.12,y,M.black);}
 }
 {const g=new THREE.Group();g.position.set(5.52,.83,-5.78);g.rotation.y=-Math.PI/2;counter.add(g);const st=new THREE.Mesh(new THREE.BoxGeometry(.08,.1,.06),M.chrome);st.position.set(0,.05,0);g.add(st);const ip=new THREE.Mesh(new THREE.BoxGeometry(.2,.135,.008),M.black);ip.position.set(0,.15,.02);ip.rotation.x=-.18;g.add(ip);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.19,.125),M.home);sc.position.set(0,.151,.025);sc.rotation.x=-.18;g.add(sc);sc.userData.label='iPad mini sur son socle, posé sur l’îlot béton / plateau noyer au centre de l’appartement — télécommande Maison (lumières, scènes, Apple Music)';labelled.push(sc);ip.userData.label=sc.userData.label;labelled.push(ip);}
 box(3.20,8.30,3.40,8.53,1.33,1.34,M.inox,{label:'Vide-poche inox (style Aleyè)'});cyl(3.27,8.00,.06,1.73,1.93,M.concrete,{label:'Vase béton'});box(3.18,8.10,3.38,8.45,2.13,2.35,M.wood);
 // niche nord : bacs vinyles + platine
-{const LC='Casier à bouteilles ouvert sur toute l’alcôve côté télé ≈ 75 × 33 × 88 cm, métal noir — 40 bouteilles couchées à l’air libre (5 rangs × 8), sous la 1re étagère',K=std({color:0x1c1c1e,roughness:.4,metalness:.5});
- const x0=3.08,x1=3.41,z0=5.18,z1=5.91;
- for(const x of [x0,x1-.015])for(const z of [z0,z1-.015])box(x,z,x+.015,z+.015,0,.88,K,{label:LC});
- for(let r=0;r<5;r++){const y=.06+r*.165;for(const x of [x0+.03,x1-.04])box(x,z0,x+.01,z1,y,y+.012,K,{label:LC});
-  for(let k=0;k<8;k++){const zc=z0+.05+k*.0904;const b=new THREE.Mesh(new THREE.CylinderGeometry(.036,.036,.30,14),std({color:[0x3b0a12,0x2f4a2a,0x5a0f18,0x1a1a1a][(k+r)%4],roughness:.15}));b.rotation.z=Math.PI/2;b.position.set(3.245,y+.05,-zc);b.castShadow=true;scene.add(b);
-   const n=new THREE.Mesh(new THREE.CylinderGeometry(.014,.03,.08,10),b.material);n.rotation.z=Math.PI/2;n.position.set(3.05,y+.05,-zc);scene.add(n);if(k===0&&r===0){b.userData.label=LC;labelled.push(b);}}}
- colliders.push([x0-.02,z0,x1,z1]);}
+{// H67 : alcôve côté télé — plus de casier : petit meuble inox bas + porte-verres inox sous la 1re étagère (1,30 m)
+ const LS='Petite étagère inox 2 niveaux ≈ 30 × 65 × 45 cm (occasion / pro, style cuisine inox) — quelques bouteilles, seau à glace, tire-bouchon',IX=M.inox;
+ const x0=3.11,x1=3.40,z0=5.22,z1=5.87;
+ for(const x of [x0+.012,x1-.012])for(const z of [z0+.012,z1-.012])cyl(x,z,.012,0,.45,IX,{label:LS});
+ for(const y of [.10,.44])box(x0,z0,x1,z1,y,y+.012,IX,{label:LS});
+ const bc=[0x3b0a12,0x2f4a2a,0x5a0f18,0x1a1a1a,0x8a6a2a];
+ for(let i=0;i<4;i++){const z=5.32+i*.13;cyl(3.26,z,.036,.112,.39,std({color:bc[i],roughness:.15}),{label:'Bouteilles de vin debout — petit meuble inox'});cyl(3.26,z,.014,.39,.47,std({color:bc[i],roughness:.15}));}
+ cyl(3.25,5.42,.09,.452,.66,IX,{r2:.075,label:'Seau à glace inox'});cyl(3.25,5.72,.045,.452,.70,std({color:0x6e2a0c,roughness:.1,transparent:true,opacity:.8}),{label:'Carafe à décanter'});
+ colliders.push([x0-.02,z0,x1,z1]);
+ const LR='Porte-verres à pied en inox vissé sous la 1re étagère (1,30 m) — 3 rails, 6 verres à vin suspendus à l’envers par le pied (≈ 15–25 €)';
+ for(const z of [5.33,5.55,5.77]){box(3.11,z-.035,3.40,z+.035,1.285,1.30,IX,{label:LR});box(3.11,z-.003,3.40,z+.003,1.27,1.285,IX,{label:LR});}
+ const GLS=lin(new THREE.MeshPhysicalMaterial({color:0xf4f8fa,roughness:.02,metalness:.1,transparent:true,opacity:.3,depthWrite:false,clearcoat:1,side:THREE.DoubleSide}));
+ const PR=[[0,0],[.036,0],[.036,.004],[.004,.008],[.004,.09],[.02,.095],[.042,.13],[.044,.17],[.036,.215],[.034,.215],[.040,.17],[.038,.13],[0,.10]];
+ for(const z of [5.33,5.55,5.77])for(const x of [3.18,3.33]){const m=new THREE.Mesh(new THREE.LatheGeometry(PR.map(p=>new THREE.Vector2(p[0],p[1])),16),GLS);m.rotation.x=Math.PI;m.position.set(x,1.268,-z);m.renderOrder=3;m.userData.label='Verre à vin suspendu à l’envers (porte-verres inox)';scene.add(m);labelled.push(m);}
+}
 for(const y of [1.33,1.73])for(let i=0;i<6;i++)box(3.20,5.25+i*.07,3.39,5.30+i*.07,y,y+.24,[M.ecru,M.black,M.carmine][i%3],{label:'Livres / magazines'});
 cyl(3.27,5.55,.1,2.13,2.23,M.chrome,{label:'Corbeille fil chromé'});
 // portes du galandage (2 × 81 cm : passage 1,62 m mesuré)
@@ -2048,7 +2056,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H66',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H67',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
