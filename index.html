@@ -1617,8 +1617,8 @@ glow('studio','vert',3.5,.9,[5.32,.45,8.275]);ledLight('studio',4.6,.6,7.9,3.2);
 strip(.35,8.20,2.65,8.235,.0,'Salon : profilé au sol derrière le canapé, éclaire le mur vers le haut — câble dans la plinthe','salon');
 glow('salon','vert',2.5,1.5,[1.5,.75,8.277]);ledLight('salon',.9,.35,8.24,3);ledLight('salon',2.1,.35,8.24,3);
 // salon : profilé au sol derrière le meuble TV, sous la TV
-strip(.45,4.005,2.65,4.025,.0,'Salon : bande LED IKEA ORMANÄS (connectée) au sol derrière la TV — branchée sur le bloc de prises TV','salon');
-glow('salon','vert',2.4,1.0,[1.55,.5,4.004]);ledLight('salon',1.55,.4,4.3,2.6);
+strip(1.05,4.005,2.05,4.025,.0,'Salon : 1 m de ruban SwitchBot dans profilé SILAMP au sol derrière le pied TV (110 cm) — branché sur le bloc de prises TV','salon');
+glow('salon','vert',1.4,1.0,[1.55,.5,4.004]);ledLight('salon',1.55,.4,4.3,2.6);
 // Ambilight : derrière la TV (halo autour de l'écran)
 glow('amb','radial',2.3,1.6,[1.55,.81,4.003]);ledLight('amb',1.55,.81,4.05,2.8);
 // chambre : profilé au sol derrière la tête de lit (lit décollé de 6 cm) — effet cocon
@@ -2048,7 +2048,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H65',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H66',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
