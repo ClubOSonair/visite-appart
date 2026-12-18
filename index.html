@@ -1358,15 +1358,15 @@ FIX0();{
  const LT='TV de la chambre (déjà possédée) posée directement sur le plateau du haut de la desserte, entre les poignées, face au lit';
  box(1.245,4.80,1.985,4.835,.865,1.29,M.tv,{label:LT});box(1.255,4.799,1.975,4.80,.875,1.28,M.screen,{label:LT});
  for(const x of [1.36,1.87])box(x-.04,4.75,x+.04,4.88,.82,.865,M.black,{label:LT});
- // ---- H58 : RIGGA introuvable → PROPOSITION portant IKEA MULIG 99 × 46 × 152, à gauche de la desserte
- const LR='PROPOSITION (à acheter) : portant IKEA MULIG blanc 99 × 46 × 152 (601.794.34, ≈ 15 €) — remplace le RIGGA introuvable à Villiers · ≈ 20 cintres · chaussures dessous';
- const r0=.08,r1=1.07,zc=4.835,W=std({color:0xf2f2f0,roughness:.5,metalness:.2});
- for(const x of [r0+.015,r1-.015]){cyl(x,zc,.013,.06,1.52,W,{label:LR});box(x-.015,zc-.23,x+.015,zc+.23,.05,.08,W,{label:LR});for(const z of [zc-.21,zc+.21])cyl(x,z,.025,0,.05,M.black,{label:LR});}
-box(r0,zc-.012,r1,zc+.012,1.50,1.525,W,{label:LR});
+ // ---- H75 : portant IKEA RIGGA 111 × 51 (en stock à Villiers), à gauche de la desserte
+ const LR='Portant IKEA RIGGA blanc 111 × 51, hauteur réglable 126–175 cm (502.316.30, 19,99 €, en stock à Villiers) — ≈ 25 cintres TRYSSE, chaussures sur l’étagère du bas';
+ const r0=.05,r1=1.16,zc=4.835,W=std({color:0xf2f2f0,roughness:.5,metalness:.2});
+ for(const x of [r0+.015,r1-.015]){cyl(x,zc,.013,.06,1.70,W,{label:LR});box(x-.015,zc-.255,x+.015,zc+.255,.05,.08,W,{label:LR});for(const z of [zc-.21,zc+.21])cyl(x,z,.025,0,.05,M.black,{label:LR});}
+box(r0,zc-.012,r1,zc+.012,1.69,1.715,W,{label:LR});
  for(const z of [zc-.2,zc-.07,zc+.07,zc+.2])box(r0+.03,z-.008,r1-.03,z+.008,.22,.235,W,{label:LR});
  const cols=[0x1c1c1e,0x8a6b4a,0x7a0019,0xe9e5dc,0x2b3a55,0x111111,0xd8d2c4,0x5a5a5a];
- for(let i=0;i<20;i++){const x=r0+.07+i*.044,Lg=.55+((i*37)%5)*.09,w=.19+((i*13)%3)*.02,c=std({color:cols[i%8],roughness:.9});
-  box(x-.012,zc-w,x+.012,zc+w,1.50-Lg,1.47,c,{label:'Vêtements sur cintres — portant MULIG (proposition)'});box(x-.003,zc-.2,x+.003,zc+.2,1.465,1.48,M.black);}
+ for(let i=0;i<22;i++){const x=r0+.08+i*.044,Lg=.6+((i*37)%5)*.11,w=.19+((i*13)%3)*.02,c=std({color:cols[i%8],roughness:.9});
+  box(x-.012,zc-w,x+.012,zc+w,1.69-Lg,1.66,c,{label:'Vêtements sur cintres — portant RIGGA'});box(x-.003,zc-.2,x+.003,zc+.2,1.655,1.67,M.black);}
  const cp=[0x141414,0xf1f0ec,0x5a3520,0x7a1828];for(let i=0;i<4;i++){const x=r0+.12+i*.24;box(x,zc-.14,x+.1,zc+.14,.235,.33,std({color:cp[i],roughness:.6}),{label:'Chaussures sur l’étagère basse du RIGGA'});}
  colliders.push([.06,4.60,2.05,5.10]);
  {const LH='Étagère IKEA HYLLIS acier galvanisé 60 × 27 × 140 (002.785.78, achetée 18/12, 19,99 €) — chambre, posée libre à droite de la desserte inox (pas plaquée au mur) : vêtements accessibles des deux côtés · 21 cm devant le radiateur · lourd en bas (pas de fixation)';
@@ -2100,7 +2100,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;AUTO=false;_pr=HQ?PR_H
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H74',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H75',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
