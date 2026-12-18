@@ -1572,6 +1572,12 @@ FIX0();{const MS='Détecteur de mouvement IKEA MYGGSPRAY (706.041.86, 1 des 5 ac
   const g=new THREE.Group();g.position.set(x,y,-z);g.rotation.y=Math.atan2(tx-x,-(tz-z));scene.add(g);
   const b=new THREE.Mesh(new THREE.BoxGeometry(.07,.07,.035),W);b.position.z=.0175;g.add(b);const f=new THREE.Mesh(new THREE.CircleGeometry(.018,20),K);f.position.z=.0355;g.add(f);
   b.userData.label=MS+' — '+n;labelled.push(b);f.userData=b.userData;labelled.push(f);}}FIX1();
+// H73 : 2 marches DIY de part et d'autre du seuil de la porte-fenêtre (26 cm → 2 × 13 cm) — pin autoclave Brico Dépôt
+FIX0();{const PW=std({color:0x8a6a48,roughness:.75}),PD=std({color:0x5e4630,roughness:.85});
+ const LI='Marche intérieure DIY 120 × 30 × 14 cm (côté studio) : 3 lames de terrasse pin 1,20 m vissées sur 3 pieds en lambourde doublée — coupe le seuil de 26 cm en deux marches de 13 cm · ≈ 20–25 €';
+ const LE='Marche extérieure DIY 120 × 30 × 13 cm (côté terrasse) : même principe, pin autoclave classe 4, posée sur patins (l’eau s’écoule dessous) · ≈ 20–25 €';
+ const step=(x0,x1,h,L)=>{for(const z of [6.66,7.26,7.86])box(x0+.01,z-.019,x1-.01,z+.019,0,h-.02,PD,{label:L});for(let i=0;i<3;i++){const a=x0+i*(x1-x0)/3;box(a+.003,6.66,a+(x1-x0)/3-.003,7.86,h-.02,h,PW,{label:L});}};
+ step(7.30,7.60,.14,LI);step(7.91,8.21,.12,LE);}FIX1();
 // H22 : banquette DIY en L dans le coin façade / mur brique (2 m + 2 m) + table plus petite, 1–2 chaises amovibles
 function chair(x,z,back){box(x-.19,z-.19,x+.19,z+.19,.44,.47,M.black,{label:'Chaise métal noire (seconde main) — amovible : on l’ajoute en face ou on l’enlève'});const B={e:[x+.17,z-.19,x+.19,z+.19],w:[x-.19,z-.19,x-.17,z+.19],n:[x-.19,z+.17,x+.19,z+.19],s:[x-.19,z-.19,x+.19,z-.17]}[back];box(B[0],B[1],B[2],B[3],.47,.88,M.black);for(const dx of [-.17,.17])for(const dz of [-.17,.17])box(x+dx-.01,z+dz-.01,x+dx+.01,z+dz+.01,0,.44,M.black);colliders.push([x-.2,z-.2,x+.2,z+.2]);}
 {const fc=std({map:tex(C.concrete||C.block,1,1),color:0x8e8a84,roughness:.9});
@@ -1863,7 +1869,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
  if(!overview){let f=0,s=0;if(keys.KeyW||keys.ArrowUp)f++;if(keys.KeyS||keys.ArrowDown)f--;if(keys.KeyA)s--;if(keys.KeyD)s++;if(keys.ArrowLeft)player.yaw+=1.8*dt;if(keys.ArrowRight)player.yaw-=1.8*dt;
   if(joy.active){f-=joy.y;s+=joy.x;}const sp=(keys.ShiftLeft||keys.ShiftRight?2.6:1.4)*dt;const l=Math.hypot(f,s);if(l>1){f/=l;s/=l;}
   if(f||s){const sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);const dx=(-sy*f+cy*s)*sp,dzThree=(-cy*f-sy*s)*sp;move(dx,-dzThree);}
-  const floorY=(player.x>7.5&&player.x<8.0&&player.z>6.61&&player.z<7.91)?.26:(player.x>7.7?-.02:0);camera.position.set(player.x,floorY+EYE,-player.z);camera.rotation.set(player.pitch,player.yaw,0);camera.fov=72;
+  const inPF=player.z>6.61&&player.z<7.91;const floorY=inPF&&player.x>7.30&&player.x<7.60?.14:(inPF&&player.x>=7.60&&player.x<7.91?.26:(inPF&&player.x>=7.91&&player.x<8.21?.12:(player.x>7.7?-.02:0)));camera.position.set(player.x,floorY+EYE,-player.z);camera.rotation.set(player.pitch,player.yaw,0);camera.fov=72;
  }else{const cx=5,cz=-4.3;camera.position.set(cx+Math.sin(ov.th)*Math.cos(ov.ph)*ov.d,Math.sin(ov.ph)*ov.d,cz+Math.cos(ov.th)*Math.cos(ov.ph)*ov.d);camera.lookAt(cx,0,cz);camera.fov=50;}
  camera.updateProjectionMatrix();
  {const tg=galOpen?1:0,d=tg-galT;if(Math.abs(d)>.0001)renderer.shadowMap.needsUpdate=true;galT+=Math.sign(d)*Math.min(Math.abs(d),dt*1.6);}for(const d of galDoors)d.g.position.z=-(d.closed+(d.open-d.closed)*galT);
@@ -2100,7 +2106,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;AUTO=false;_pr=HQ?PR_H
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H72',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H73',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
