@@ -1297,7 +1297,7 @@ colliders.push([.3,7.145,2.7,8.155]);
 // meuble TV très bas en béton (h 28 cm) + TV murale basse
 // H9 : meuble TV brut — 3 parpaings couchés + verre, hauteur ≈ 21 cm, câbles cachés.
 /* H49 : meuble TV parpaings retiré (meuble bois, bloc FIX) */
-box(.64,4.0,2.46,4.012,1.58,2.31,M.black,{label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});{const mi=makeMirror(1.8,.71,{hi:900,label:'Miroir paysage 180 × 70 centré au-dessus de la TV, cadre noir fin — lumière et profondeur ; on se voit debout'});mi.rotation.y=Math.PI;mi.position.set(1.55,1.945,-4.014);scene.add(mi);}
+{const MB=std({color:0xb9b1a3,roughness:.38,metalness:.75});box(.77,4.0,2.33,4.03,1.38,1.94,MB,{label:'Miroir de ta grand-mère 156 × 56, cadre large effet métal brossé champagne — posé à l’horizontale au-dessus de la TV, bas à 1,38 m (≈ 19 cm au-dessus de l’écran), haut à 1,94 m'});const mi=makeMirror(1.38,.38,{hi:900,label:'Miroir de ta grand-mère 156 × 56, cadre large effet métal brossé champagne — posé à l’horizontale au-dessus de la TV, bas à 1,38 m (≈ 19 cm au-dessus de l’écran), haut à 1,94 m'});mi.rotation.y=Math.PI;mi.position.set(1.55,1.66,-4.032);scene.add(mi);}
 // H46 : poufs retirés (2e canapé LC3 2 places sous la fenêtre)
 // art posé bas, lampadaire, rideaux, plante
 /* H62 : ancien visuel remplacé par la toile peinte 2 × 1,50 m */
@@ -1393,19 +1393,18 @@ const CAP=(fn)=>{const n=scene.children.length;fn();const g=new THREE.Group();sc
  // ---- TV 55" (monte avec le meuble choisi)
  const TVS=CAP(()=>{box(.977,5.30,2.207,5.385,.485,1.195,M.tv,{label:LT});box(.987,5.385,2.197,5.386,.495,1.185,M.screen,{label:LT});
   for(const x of [1.10,2.08])box(x-.09,5.27,x+.09,5.45,.411,.485,M.black,{label:LT});});
- // ---- variante C (H61) : meuble TV PRÊTÉ — laqué noir verni + portes en verre fumé, support TV intégré à l'arrière
- const TVC=CAP(()=>{const LM='Meuble TV prêté (gratuit) — laqué noir verni + portes en verre fumé, ≈ 145 × 38 × 48 cm (cotes à confirmer) — colonne support TV intégrée à l’arrière : la TV est suspendue au-dessus du meuble',
-  BK=std({color:0x0b0b0c,roughness:.12,metalness:.15}),GR=lin(new THREE.MeshPhysicalMaterial({color:0x1a1a1c,roughness:.05,metalness:.2,transparent:true,opacity:.55,depthWrite:false,clearcoat:1})),IN=std({color:0x141414,roughness:.7}),c0=.875,c1=2.325,cz0=5.21,cz1=5.59,yb=.12,yt=.48;
-  for(const x of [c0+.06,c1-.06])for(const z of [cz0+.05,cz1-.05])cyl(x,z,.018,0,yb,BK,{label:LM});
-  box(c0,cz0,c1,cz1,yb,yb+.02,BK,{label:LM});box(c0,cz0,c1,cz1,yt-.025,yt,BK,{label:LM});
-  for(const x of [c0,c1-.02,1.35,1.83])box(x,cz0,x+.02,cz1,yb,yt,BK,{label:LM});box(c0,cz0,c1,cz0+.015,yb,yt,BK,{label:LM});
-  for(const [a,b] of [[c0+.025,1.345],[1.855,c1-.025]]){box(a,cz1-.002,b,cz1+.018,yb+.025,yt-.03,GR,{label:LM+' — porte en verre fumé (box, câbles)'});box(b-.06,cz1+.018,b-.05,cz1+.03,.24,.36,M.chrome);}
-  box(1.37,cz0+.015,1.83,cz1,.29,.30,BK,{label:LM+' — niche centrale'});
-  box(1.40,5.27,1.79,5.53,yb+.022,yb+.117,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 à plat dans la niche'});box(1.50,5.32,1.60,5.42,.30,.33,M.black,{label:'Apple TV 4K — concentrateur Maison (Thread / Matter)'});
-  // colonne support TV intégrée (à l'arrière du plateau)
-  box(1.555,5.215,1.645,5.265,yt,1.30,BK,{label:LM+' — colonne support TV (hauteur réglable)'});box(1.40,5.265,1.80,5.285,.80,1.08,BK,{label:'Platine VESA du support TV'});
-  box(.977,5.285,2.207,5.37,.60,1.31,M.tv,{label:'TV 55 pouces (≈ 123 × 71 cm) accrochée au support intégré — bas de l’écran à ≈ 60 cm du sol, ne touche pas le meuble'});box(.987,5.37,2.197,5.371,.61,1.30,M.screen,{label:'TV 55 pouces sur le support du meuble'});
-  for(const [x,c] of [[.98,'gauche'],[2.22,'droit']]){cyl(x,5.45,.071,yt,yt+.168,std({color:0x2c2f36,roughness:.85}),{label:'HomePod 2e gén. — canal '+c+' (paire stéréo)'});}
+ // ---- variante C (H65) : meuble TV PRÊTÉ (photo) — socle noir laqué 110 cm à angles avant coupés, tablette verre clair, colonne centrale noire avec support VESA : la TV est accrochée sur la colonne
+ const TVC=CAP(()=>{const LM='Meuble TV prêté (gratuit) — pied TV à colonne : socle noir laqué 110 × ≈ 48 cm (angles avant coupés), tablette en verre clair, colonne centrale noire avec platine VESA + barre d’accroche, passe-câbles dans la colonne',
+  BK=std({color:0x0b0b0c,roughness:.14,metalness:.15}),GL=lin(new THREE.MeshPhysicalMaterial({color:0xe8f2f0,roughness:.03,metalness:0,transparent:true,opacity:.28,depthWrite:false,clearcoat:1,side:THREE.DoubleSide}));
+  const sh=new THREE.Shape();sh.moveTo(1.05,5.20);sh.lineTo(2.15,5.20);sh.lineTo(2.15,5.56);sh.lineTo(2.03,5.68);sh.lineTo(1.17,5.68);sh.lineTo(1.05,5.56);sh.lineTo(1.05,5.20);
+  const bm=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.055,bevelEnabled:false}),BK);bm.rotation.x=-Math.PI/2;bm.position.y=.015;bm.castShadow=bm.receiveShadow=true;bm.userData.label=LM;scene.add(bm);labelled.push(bm);
+  for(const [x,z] of [[1.12,5.26],[2.08,5.26],[1.20,5.60],[2.00,5.60]])cyl(x,z,.02,0,.015,M.black);
+  box(1.45,5.23,1.75,5.28,.07,1.14,BK,{label:LM+' — colonne (câbles cachés dedans)'});
+  box(1.48,5.28,1.72,5.295,.62,.98,BK,{label:'Platine VESA réglable en hauteur'});box(1.10,5.27,2.10,5.30,1.10,1.14,BK,{label:'Barre d’accroche du support TV'});
+  box(1.15,5.30,2.05,5.66,.285,.297,GL,{label:LM+' — tablette en verre clair'});box(1.45,5.28,1.75,5.31,.26,.285,BK);
+  box(1.42,5.36,1.81,5.62,.297,.393,std({color:0xf2f2f0,roughness:.35}),{label:'PS5 à plat sur la tablette en verre'});box(1.90,5.45,2.00,5.55,.297,.33,M.black,{label:'Apple TV 4K — concentrateur Maison (Thread / Matter)'});
+  box(.977,5.30,2.207,5.385,.48,1.19,M.tv,{label:'TV 55 pouces (≈ 123 × 71 cm) accrochée sur la colonne du pied — bas de l’écran à ≈ 48 cm, haut à ≈ 1,19 m'});box(.987,5.385,2.197,5.386,.49,1.18,M.screen,{label:'TV 55 pouces sur le pied à colonne'});
+  for(const [x,c] of [[1.12,'gauche'],[2.08,'droit']]){cyl(x,5.50,.071,.07,.238,std({color:0x2c2f36,roughness:.85}),{label:'HomePod 2e gén. — canal '+c+' (paire stéréo), posé sur le socle'});}
  });
  const showG=(g,on)=>{g.visible=on;g.traverse(o=>{if(o.isMesh){o.layers.set(on?0:5);}});};
  window.__setTV=(v)=>{const b=v==='lemlit',c=v==='pret';showG(TVA,!b&&!c);showG(TVB,b);showG(TVC,c);showG(TVS,!c);TVS.position.y=b?.145:0;if(renderer.shadowMap)renderer.shadowMap.needsUpdate=true;const sel=document.getElementById('tvMeuble');if(sel&&sel.value!==v)sel.value=v;};
@@ -2049,7 +2048,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H64',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H65',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
