@@ -1016,7 +1016,7 @@ function makeMirror(w,h,o={}){const res=matchMedia('(pointer:coarse)').matches?2
   vertexShader:'uniform mat4 textureMatrix;varying vec4 vUv;void main(){vUv=textureMatrix*vec4(position,1.0);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
   fragmentShader:'uniform vec3 tint;uniform sampler2D tDiffuse;varying vec4 vUv;void main(){vec4 b=texture2DProj(tDiffuse,vUv);gl_FragColor=vec4(b.rgb*tint,1.0);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}'});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);const vc=new THREE.PerspectiveCamera();const P=new THREE.Plane(),n=new THREE.Vector3(),rp=new THREE.Vector3(),cp=new THREE.Vector3(),rot=new THREE.Matrix4(),la=new THREE.Vector3(),clip=new THREE.Vector4(),view=new THREE.Vector3(),tg=new THREE.Vector3(),q=new THREE.Vector4();
- m.onBeforeRender=(r,sc,cam)=>{if(reflecting)return;rp.setFromMatrixPosition(m.matrixWorld);cp.setFromMatrixPosition(cam.matrixWorld);if(rp.distanceTo(cp)>(IS_T?4.5:6))return;if((m.userData.fc=(m.userData.fc||0)+1)%(IS_T?4:2)&&m.userData.done)return;m.userData.done=true;rot.extractRotation(m.matrixWorld);n.set(0,0,1).applyMatrix4(rot);view.subVectors(rp,cp);if(view.dot(n)>0)return;
+ m.onBeforeRender=(r,sc,cam)=>{if(reflecting)return;rp.setFromMatrixPosition(m.matrixWorld);cp.setFromMatrixPosition(cam.matrixWorld);if(rp.distanceTo(cp)>(IS_T?4.5:6))return;if((m.userData.fc=(m.userData.fc||0)+1)%(IS_T?4:3)&&m.userData.done)return;m.userData.done=true;rot.extractRotation(m.matrixWorld);n.set(0,0,1).applyMatrix4(rot);view.subVectors(rp,cp);if(view.dot(n)>0)return;
   view.reflect(n).negate().add(rp);rot.extractRotation(cam.matrixWorld);la.set(0,0,-1).applyMatrix4(rot).add(cp);tg.subVectors(rp,la).reflect(n).negate().add(rp);
   vc.position.copy(view);vc.up.set(0,1,0).applyMatrix4(rot).reflect(n);vc.lookAt(tg);vc.far=cam.far;vc.updateMatrixWorld();vc.projectionMatrix.copy(cam.projectionMatrix);
   tm.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);tm.multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse).multiply(m.matrixWorld);
@@ -2056,23 +2056,37 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
 let HQ=true;const PR_HI=Math.min(devicePixelRatio,1.5),PR_LO=Math.min(devicePixelRatio,1);renderer.setPixelRatio(PR_HI);resize();
 // lumières éteintes = retirées du calcul (une lumière à 0 coûte autant qu'une allumée)
 const VL=[];scene.traverse(o=>{if(o.isPointLight)VL.push(o);});VL.forEach(l=>l.visible=false);
-const POOL=[];for(let i=0;i<8;i++){const L=new THREE.PointLight(0xffffff,0,3,2);L.visible=false;scene.add(L);POOL.push(L);}
-let lastAssign=0;const lp=new THREE.Vector3();
-function assignLights(){const act=VL.filter(l=>l.intensity>0.001);const on=act.length>0;if(POOL[0].visible!==on)POOL.forEach(L=>L.visible=on);if(!on)return;
- const c=camera.position;act.sort((a,b)=>b.intensity/(1+b.position.distanceToSquared(c))-a.intensity/(1+a.position.distanceToSquared(c)));
- for(let i=0;i<POOL.length;i++){const L=POOL[i],s=act[i];if(s){L.position.copy(s.position);L.color.copy(s.color);L.intensity=s.intensity;L.distance=s.distance;L.decay=s.decay;}else L.intensity=0;}}
+// H70 : éclairage par pièce, stable — chaque pièce a sa lumière qui reflète TOUTES ses sources allumées (plus d'allumage au passage)
+const LRM=[];for(const r of ROOMS){if(r.id==='main'){LRM.push(['cuisine',r.x0,r.z0,r.x1,6.40],['studio',r.x0,6.40,r.x1,r.z1]);}else LRM.push([r.id,r.x0,r.z0,r.x1,r.z1]);}
+const lrOf=(x,z)=>{let best=null,bd=1e9;for(const r of LRM){const dx=Math.max(r[1]-x,0,x-r[3]),dz=Math.max(r[2]-z,0,z-r[4]),d=dx+dz;if(d<bd){bd=d;best=r[0];}}return best;};
+const RL=new Map();for(const r of LRM){const L=new THREE.PointLight(0xffd8b0,0,6,2);L.position.set((r[1]+r[3])/2,1.9,-(r[2]+r[4])/2);L.visible=false;scene.add(L);RL.set(r[0],{L,src:[],tx:L.position.clone(),ti:0,tc:new THREE.Color(0xffd8b0),td:6});}
+for(const l of VL){RL.get(lrOf(l.position.x,-l.position.z)).src.push(l);}
+const POOL=[...RL.values()].map(o=>o.L);
+let lastAssign=0;const _c=new THREE.Color();
+function assignLights(){let any=false;
+ for(const o of RL.values()){let I=0,mx=0,x=0,y=0,z=0,d=0;_c.setRGB(0,0,0);
+  for(const l of o.src){const i=l.intensity;if(i<=.001)continue;I+=i;if(i>mx)mx=i;x+=l.position.x*i;y+=l.position.y*i;z+=l.position.z*i;d=Math.max(d,l.distance||5);_c.r+=l.color.r*i;_c.g+=l.color.g*i;_c.b+=l.color.b*i;}
+  if(I>0){o.tx.set(x/I,y/I,z/I);o.tc.setRGB(_c.r/I,_c.g/I,_c.b/I);o.td=Math.max(4.5,d*1.25);o.ti=mx+.3*(I-mx);any=true;}else o.ti=0;}
+ return any;}
+function stepLights(dt){const k=Math.min(1,dt*6);let vis=false;
+ for(const o of RL.values()){const L=o.L;L.intensity+=(o.ti-L.intensity)*k;if(L.intensity<.002&&o.ti===0)L.intensity=0;L.position.lerp(o.tx,k);L.color.lerp(o.tc,k);L.distance+=(o.td-L.distance)*k;if(L.intensity>0)vis=true;}
+ if(POOL[0].visible!==vis)POOL.forEach(L=>L.visible=vis);}
 function pruneLights(){if(typeof sun!=='undefined')sun.visible=sun.intensity>0.001;assignLights();}
-function RENDER(){const t=performance.now();if(t-lastAssign>250){lastAssign=t;assignLights();}renderer.render(scene,camera);}
-addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio(HQ?PR_HI:PR_LO);resize();toast.textContent=HQ?'Netteté maximale (Q)':'Fluidité maximale (Q)';toast.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>toast.style.opacity=0,1400);}});
+// H70 : résolution adaptative — garde la visite fluide (baisse la netteté si les images ralentissent, la remonte sinon)
+let _lt=performance.now(),_ema=16,_lastAdj=0,AUTO=true,_pr=PR_HI;
+function RENDER(){const t=performance.now(),dt=Math.min(.1,(t-_lt)/1000);_lt=t;_ema=_ema*.92+dt*1000*.08;
+ if(t-lastAssign>120){lastAssign=t;assignLights();}stepLights(dt);
+ if(AUTO&&t-_lastAdj>1500){_lastAdj=t;let np=_pr;if(_ema>24)np=Math.max(.8,_pr-.15);else if(_ema<15)np=Math.min(PR_HI,_pr+.1);if(Math.abs(np-_pr)>.01){_pr=np;renderer.setPixelRatio(_pr);resize();}}
+ renderer.render(scene,camera);}
+addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;AUTO=false;_pr=HQ?PR_HI:PR_LO;renderer.setPixelRatio(_pr);resize();toast.textContent=HQ?'Netteté maximale (Q)':'Fluidité maximale (Q)';toast.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>toast.style.opacity=0,1400);}});
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H69',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H70',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
  const big=Math.min(innerWidth,innerHeight)>=700;renderer.setPixelRatio(Math.min(devicePixelRatio,big?1.25:1));resize();
- POOL.splice(5).forEach(L=>scene.remove(L));
  if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=2;renderer.shadowMap.needsUpdate=true;
  // gestes iOS parasites (zoom, loupe, menu contextuel)
  for(const ev of ['gesturestart','gesturechange','dblclick'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
