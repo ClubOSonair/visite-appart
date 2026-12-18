@@ -1555,10 +1555,23 @@ FIX0();{const LT='Toile peinte par ton père — 2,00 × 1,50 m (2 châssis 1,00
  const MS='Détecteur de mouvement IKEA MYGGSPRAY (Matter/Thread → Maison via l’Apple TV, IP67) — allume la pièce au passage si elle est éteinte (lumière douce la nuit), éteint seul après 2–5 min · ≈ 8 €';
  const W=std({color:0xf4f4f2,roughness:.4}),K=std({color:0x1a1a1a,roughness:.2});
  // [x,y,z, axe de la face ('x'|'z'), signe, label, pièce]
- for(const [x,y,z,ax,sg,L,n] of [[5.25,2.1,4.774,'z',1,MS,'cuisine + studio'],[2.75,2.15,4.02,'z',1,MS,'salon'],[3.085,2.25,3.3,'x',-1,MS,'chambre'],[4.57,2.2,2.0,'x',1,MS,'salle de bain'],[3.27,2.2,.35,'x',1,MS,'entrée'],[7.82,2.2,5.45,'x',1,MS,'terrasse (extérieur)']]){
+ for(const [x,y,z,ax,sg,L,n] of []){
   const lbl=L+' — '+n;
   if(ax==='z'){box(x-.035,z,x+.035,z+.04*sg,y-.035,y+.035,W,{label:lbl,cast:false});box(x-.018,z+.04*sg,x+.018,z+.042*sg,y-.018,y+.018,K,{cast:false});}
   else{box(x,z-.035,x+.04*sg,z+.035,y-.035,y+.035,W,{label:lbl,cast:false});box(x+.04*sg,z-.018,x+.042*sg,z+.018,y-.018,y+.018,K,{cast:false});}}}
+// H72 : les 5 détecteurs IKEA MYGGSPRAY achetés le 13/12 — placés pour voir l'entrée de chaque pièce (on passe DEVANT eux, en travers : c'est ce qu'un détecteur infrarouge capte le mieux)
+FIX0();{const MS='Détecteur de mouvement IKEA MYGGSPRAY (706.041.86, 1 des 5 achetés le 13/12) — Matter/Thread → Maison via l’Apple TV / HomePod · fixé à ≈ 2,10 m par adhésif, sans perçage · allume la pièce dès qu’on entre, éteint seul après quelques minutes sans mouvement';
+ const W=std({color:0xf4f4f2,roughness:.4}),K=std({color:0x1a1a1a,roughness:.2});
+ // [x, z, y, point visé (x, z), pièce + raison]
+ for(const [x,z,y,tx,tz,n] of [
+  [4.74,.55,2.10,3.6,1.2,'Entrée — sur le mur de droite juste après la porte palière : tu passes devant dès que tu ouvres, la lumière s’allume avant que la porte se referme'],
+  [3.06,5.04,2.10,1.5,3.0,'Chambre — dans l’angle du fond côté porte (à côté de l’étagère HYLLIS), visé vers le lit : en entrant on le croise en travers ; pas face à la fenêtre'],
+  [.12,5.20,2.15,2.2,7.2,'Salon — en haut du mur TV, côté fenêtre (hors du radiateur), visé en biais vers le passage du salon : il voit toute la pièce et l’arrivée par la porte coulissante'],
+  [3.53,6.04,2.15,6.5,6.0,'Cuisine + studio — sur la cloison juste avant la porte coulissante, visé vers la porte-fenêtre : il couvre l’arrivée par le rideau de l’entrée, la cuisine et le studio'],
+  [4.95,3.74,2.10,6.3,2.4,'Salle de bain + WC — dans l’angle près de la porte, visé vers la baignoire : il voit la porte, le lavabo et le WC (étanche IP67, la vapeur ne le gêne pas)']]){
+  const g=new THREE.Group();g.position.set(x,y,-z);g.rotation.y=Math.atan2(tx-x,-(tz-z));scene.add(g);
+  const b=new THREE.Mesh(new THREE.BoxGeometry(.07,.07,.035),W);b.position.z=.0175;g.add(b);const f=new THREE.Mesh(new THREE.CircleGeometry(.018,20),K);f.position.z=.0355;g.add(f);
+  b.userData.label=MS+' — '+n;labelled.push(b);f.userData=b.userData;labelled.push(f);}}FIX1();
 // H22 : banquette DIY en L dans le coin façade / mur brique (2 m + 2 m) + table plus petite, 1–2 chaises amovibles
 function chair(x,z,back){box(x-.19,z-.19,x+.19,z+.19,.44,.47,M.black,{label:'Chaise métal noire (seconde main) — amovible : on l’ajoute en face ou on l’enlève'});const B={e:[x+.17,z-.19,x+.19,z+.19],w:[x-.19,z-.19,x-.17,z+.19],n:[x-.19,z+.17,x+.19,z+.19],s:[x-.19,z-.19,x+.19,z-.17]}[back];box(B[0],B[1],B[2],B[3],.47,.88,M.black);for(const dx of [-.17,.17])for(const dz of [-.17,.17])box(x+dx-.01,z+dz-.01,x+dx+.01,z+dz+.01,0,.44,M.black);colliders.push([x-.2,z-.2,x+.2,z+.2]);}
 {const fc=std({map:tex(C.concrete||C.block,1,1),color:0x8e8a84,roughness:.9});
@@ -2087,7 +2100,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;AUTO=false;_pr=HQ?PR_H
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H71',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H72',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
