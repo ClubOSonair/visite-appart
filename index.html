@@ -1144,7 +1144,11 @@ box(6.965,4.52,6.98,4.68,.76,.78,M.gold,{label:'Coulissant étroit (bouteilles /
 box(6.11,4.49,6.71,4.495,.08,.86,KW,{label:'Lave-vaisselle intégré (existant)'});
 box(5.70,3.95,6.20,4.38,.86,.905,M.black,{label:'Évier noir (existant) — côté frigo'});cyl(5.95,3.93,.015,.9,1.2,M.black);box(5.94,3.93,5.96,4.12,1.18,1.2,M.black);
 box(5.55,4.06,5.66,4.40,.905,.92,M.oak,{label:'Planche à découper'});
-box(7.02,4.72,7.54,5.28,.9,.905,M.black,{label:'Plaque induction (existante) — près de l’angle'});box(6.97,4.72,6.98,5.28,.10,.74,M.black,{label:'Four encastré (existant) sous la plaque'});box(6.965,4.78,6.97,5.22,.62,.64,M.steel);
+box(7.02,4.72,7.54,5.28,.9,.905,M.black,{label:'Plaque induction (existante) — près de l’angle'});
+{const LM='Machine expresso De’Longhi Dedica Style EC685.M inox — 14,9 × 30,5 × 33 cm (achetée chez Electro Dépôt) — sur le plan de travail, à côté de la 1re prise après la plaque';box(7.27,5.40,7.575,5.549,.90,1.18,M.inox,{label:LM});box(7.30,5.41,7.57,5.539,1.18,1.23,M.inox,{label:LM});box(7.255,5.42,7.275,5.53,.95,1.15,M.black,{label:LM});
+ box(7.16,5.43,7.27,5.52,.905,.915,M.black,{label:'Grille d’égouttage'});cyl(7.215,5.475,.03,1.005,1.02,M.chrome,{label:'Porte-filtre'});box(7.19,5.46,7.27,5.49,1.01,1.025,M.black);cyl(7.215,5.475,.03,.915,.99,std({color:0xf4f8fa,roughness:.05,transparent:true,opacity:.35}),{label:'Tasse en verre'});
+ cyl(7.30,5.50,.006,1.07,1.13,M.chrome,{label:'Buse vapeur'});}
+box(6.97,4.72,6.98,5.28,.10,.74,M.black,{label:'Four encastré (existant) sous la plaque'});box(6.965,4.78,6.97,5.22,.62,.64,M.steel);
 const LB1='Meuble haut blanc 3 portes (existant) côté évier — 140 cm, h 40 cm, 44 cm libres jusqu’au plafond (mesuré)';
 const LB2='Meuble haut blanc 2 portes + hotte Whirlpool intégrée (existant) côté plaque — 140,5 cm (mesuré)';
 box(5.55,3.87,6.95,4.22,1.57,1.97,M.white,{label:LB1});for(const x of [6.02,6.48])box(x-.002,4.22,x+.002,4.224,1.57,1.97,M.black,{cast:false});
@@ -1267,14 +1271,16 @@ for(const [a,b,nm] of [[5.16,5.93,'côté télé : 77 × 33 cm, toute hauteur'],
 {const g=new THREE.Group();g.position.set(5.52,.83,-5.78);g.rotation.y=-Math.PI/2;counter.add(g);const st=new THREE.Mesh(new THREE.BoxGeometry(.08,.1,.06),M.chrome);st.position.set(0,.05,0);g.add(st);const ip=new THREE.Mesh(new THREE.BoxGeometry(.2,.135,.008),M.black);ip.position.set(0,.15,.02);ip.rotation.x=-.18;g.add(ip);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.19,.125),M.home);sc.position.set(0,.151,.025);sc.rotation.x=-.18;g.add(sc);sc.userData.label='iPad mini sur son socle, posé sur l’îlot béton / plateau noyer au centre de l’appartement — télécommande Maison (lumières, scènes, Apple Music)';labelled.push(sc);ip.userData.label=sc.userData.label;labelled.push(ip);}
 box(3.20,8.30,3.40,8.53,1.33,1.34,M.inox,{label:'Vide-poche inox (style Aleyè)'});cyl(3.27,8.00,.06,1.73,1.93,M.concrete,{label:'Vase béton'});box(3.18,8.10,3.38,8.45,2.13,2.35,M.wood);
 // niche nord : bacs vinyles + platine
-{// H67 : alcôve côté télé — plus de casier : petit meuble inox bas + porte-verres inox sous la 1re étagère (1,30 m)
- const LS='Petite étagère inox 2 niveaux ≈ 30 × 65 × 45 cm (occasion / pro, style cuisine inox) — quelques bouteilles, seau à glace, tire-bouchon',IX=M.inox;
- const x0=3.11,x1=3.40,z0=5.22,z1=5.87;
- for(const x of [x0+.012,x1-.012])for(const z of [z0+.012,z1-.012])cyl(x,z,.012,0,.45,IX,{label:LS});
- for(const y of [.10,.44])box(x0,z0,x1,z1,y,y+.012,IX,{label:LS});
- const bc=[0x3b0a12,0x2f4a2a,0x5a0f18,0x1a1a1a,0x8a6a2a];
- for(let i=0;i<4;i++){const z=5.32+i*.13;cyl(3.26,z,.036,.112,.39,std({color:bc[i],roughness:.15}),{label:'Bouteilles de vin debout — petit meuble inox'});cyl(3.26,z,.014,.39,.47,std({color:bc[i],roughness:.15}));}
- cyl(3.25,5.42,.09,.452,.66,IX,{r2:.075,label:'Seau à glace inox'});cyl(3.25,5.72,.045,.452,.70,std({color:0x6e2a0c,roughness:.1,transparent:true,opacity:.8}),{label:'Carafe à décanter'});
+{// H68 : alcôve côté télé — porte-bouteilles colonne en fil inox + porte-verres inox sous la 1re étagère (1,30 m)
+ const LS='Porte-bouteilles colonne en fil inox ≈ 26 × 30 × 95 cm, 2 × 5 bouteilles couchées (10 max) — sous le porte-verres, debout dans l’alcôve',IX=M.inox;
+ const x0=3.11,x1=3.40,z0=5.42,z1=5.68;
+ for(const x of [x0+.01,x1-.01])for(const z of [z0,z1])cyl(x,z,.006,0,.95,IX,{label:LS});
+ for(let r=0;r<6;r++){const y=.02+r*.185;for(const x of [x0+.01,x1-.01]){box(x-.004,z0,x+.004,z1,y,y+.008,IX,{label:LS});for(const z of [z0+.065,z0+.195])cyl(x,z,.005,y-.03,y+.008,IX);}
+  for(const z of [z0,z1])box(x0,z-.004,x1,z+.004,y,y+.008,IX,{label:LS});}
+ const bc=[0x3b0a12,0x2f4a2a,0x5a0f18,0x1a1a1a];let k=0;
+ for(let r=0;r<5;r++)for(const zc of [z0+.065,z0+.195]){if(r===4&&zc>z0+.1)continue;const y=.02+r*.185+.045;const mt=std({color:bc[k%4],roughness:.15});k++;
+  const bo=new THREE.Mesh(new THREE.CylinderGeometry(.036,.036,.30,14),mt);bo.rotation.z=Math.PI/2;bo.position.set(3.275,y,-zc);bo.castShadow=true;bo.userData.label='Bouteille de vin couchée — porte-bouteilles fil inox';scene.add(bo);labelled.push(bo);
+  const n=new THREE.Mesh(new THREE.CylinderGeometry(.014,.03,.08,10),mt);n.rotation.z=Math.PI/2;n.position.set(3.085,y,-zc);scene.add(n);}
  colliders.push([x0-.02,z0,x1,z1]);
  const LR='Porte-verres à pied en inox vissé sous la 1re étagère (1,30 m) — 3 rails, 6 verres à vin suspendus à l’envers par le pied (≈ 15–25 €)';
  for(const z of [5.33,5.55,5.77]){box(3.11,z-.035,3.40,z+.035,1.285,1.30,IX,{label:LR});box(3.11,z-.003,3.40,z+.003,1.27,1.285,IX,{label:LR});}
@@ -1487,7 +1493,12 @@ box(5.51,1.66,6.07,2.26,0,.85,M.white,{solid:true,label:'Lave-linge (existant) �
 {const dk=std({color:0x3a2a20,roughness:.8});for(const y of [1.20,1.52,1.84])box(5.51,1.63,6.07,1.88,y,y+.03,dk,{label:'3 étagères bois foncé au-dessus du lave-linge (existantes)'});}
 box(5.49,1.72,5.495,2.20,1.0,1.55,M.white,{label:'Trappe de visite sur le coffrage (existante)'});
 {const L='Sèche-serviettes 50 × 90 cm (mesuré) — à 36 cm du mur côté porte';for(let i=0;i<7;i++)box(5.25,3.70,5.75,3.78,.30+i*.125,.36+i*.125,M.white,{label:L});for(const x of [5.26,5.74])box(x-.012,3.70,x+.012,3.78,.28,1.20,M.white,{label:L});}
-for(const [x0,x1,y] of [[5.62,6.32,1.05],[5.62,6.32,1.35],[6.42,6.86,1.20]])box(x0,3.74,x1,3.765,y,y+.02,M.gold,{label:'Porte-serviettes laiton (existants)'});
+for(const [x0,x1,y] of [[5.80,6.40,1.05],[5.80,6.40,1.35],[6.46,6.88,1.20]])box(x0,3.74,x1,3.765,y,y+.02,M.gold,{label:'Porte-serviettes laiton (existants) — décalés pour ne plus toucher le sèche-serviettes (à vérifier au mètre)'});
+{const TW=(x0,x1,y,dl,c,l)=>{box(x0,3.722,x1,3.738,y-dl,y+.02,c,{label:l});box(x0,3.765,x1,3.775,y-dl*.85,y+.02,c);};
+ TW(5.86,6.30,1.05,.42,M.carmine,'Serviette de bain carmin');TW(5.95,6.25,1.35,.22,M.ecru,'Serviette de toilette écrue');TW(6.52,6.82,1.20,.36,std({color:0x1c1c1c,roughness:.95}),'Serviette noire');}
+{const LB='Poubelle de salle de bain IKEA BROGRUND inox 4 l, couvercle à pression (704.333.64, achetée 18/12, 14,99 €) — au sol, collée à la baignoire, sous le 3e porte-serviettes';
+ const pb=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.27,24),M.inox);pb.scale.set(.105,1,.065);pb.position.set(6.775,.135,-3.70);pb.castShadow=true;pb.userData.label=LB;scene.add(pb);labelled.push(pb);
+ const lid=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.012,24),M.black);lid.scale.set(.105,1,.065);lid.position.set(6.775,.276,-3.70);scene.add(lid);colliders.push([6.67,3.63,6.88,3.77]);}
 FIX1();
 colliders.push([4.74,1.85,5.16,2.58]);
 box(6.2,2.55,6.9,3.15,.003,.015,M.carmine,{label:'Tapis de bain carmin'});
@@ -2056,7 +2067,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyQ'){HQ=!HQ;renderer.setPixelRatio
 
 {const _ss=setScene;setScene=function(n){_ss(n);pruneLights();};}
 setMode(false);pruneLights();requestAnimationFrame(frame);
-window.visite={version:'H67',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
+window.visite={version:'H69',setTV:(v)=>window.__setTV(v),nextScene,hinged,toggleHinge,setScene,setCurtains,toggleCurtain,curtains,useTarget,setColor,setStandRows,setCounter,colliders,setGal,go,setMode,toggleOverview,player,scene,camera,renderer,collide,spots:SPOTS,getState:()=>({overview,galOpen,galT,evening,standRows,counterOn})};
 // ================= H30 : VERSION TACTILE (iPad / téléphone) =================
 if(IS_T){
  // rendu allégé : résolution, ombres, lumières, miroirs
